@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1c2410">
+<meta name="theme-color" content="#141a0b">
 <title>Trading Compuesto</title>
 <style>
   :root{
@@ -21,13 +21,14 @@
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{height:100%}
+  html{background:#141a0b;}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-    background:#E5E7EB;color:var(--text);touch-action:manipulation;overscroll-behavior-y:none;
+    background:#141a0b;color:var(--text);touch-action:manipulation;overscroll-behavior-y:none;
     -webkit-font-smoothing:antialiased;}
   input,select,textarea,button{font-family:inherit;font-size:16px}
 
   .app-shell{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;
-    padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 34px);box-shadow:0 0 40px rgba(0,0,0,.10);overflow-x:hidden;}
+    padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 34px);box-shadow:0 0 40px rgba(0,0,0,.10);}
 
   /* HEADER */
   .hero-header{
@@ -39,7 +40,7 @@
     padding:calc(var(--safe-top) + 14px) 18px 34px;
     border-radius:0 0 32px 32px;
     position:relative;
-    box-shadow:0 12px 28px rgba(24,34,10,.22);
+    box-shadow: 0 -100px 0 0 #141a0b, 0 12px 28px rgba(24,34,10,.22);
     width:100%;
   }
   .hero-nav-row{display:flex;align-items:center;justify-content:flex-start;margin-bottom:0;}
@@ -63,7 +64,6 @@
     font-variant-numeric:tabular-nums;flex-wrap:wrap;padding-bottom:2px}
   .hero-sub .up{color:#bef264} .hero-sub .down{color:#fca5a5}
 
-  /* PIE / DONUT MÁS GRANDE Y MÁS ARRIBA */
   .hero-right{
     flex-shrink:0;
     width:112px;
