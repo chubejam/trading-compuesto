@@ -36,30 +36,25 @@
       radial-gradient(circle at 15% 90%, rgba(132,204,22,.25), transparent 50%),
       linear-gradient(155deg, #141a0b 0%, #263313 42%, #4b6320 78%, #84a832 100%);
     color:#fff;
-    padding:calc(var(--safe-top) + 16px) 18px 34px;
+    padding:calc(var(--safe-top) + 14px) 18px 34px;
     border-radius:0 0 32px 32px;
     position:relative;
     box-shadow:0 12px 28px rgba(24,34,10,.22);
     width:100%;
   }
-  .hero-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .hero-nav-row{display:flex;align-items:center;justify-content:flex-start;margin-bottom:0;}
   .hero-greeting-block{flex:1;margin-left:0}
   .hero-greeting-small{font-size:.7rem;color:rgba(255,255,255,.72);font-weight:500}
   .hero-greeting-title{font-size:1rem;font-weight:700;letter-spacing:-.01em}
-  .hero-brand{
-    font-size:.8rem;font-weight:800;letter-spacing:.02em;
-    display:flex;align-items:center;gap:5px;color:#fff;
-    background:rgba(255,255,255,.12);padding:6px 11px;border-radius:999px;
-    backdrop-filter:blur(8px);
-  }
 
-  .hero-main{display:flex;align-items:stretch;justify-content:space-between;gap:12px;margin-top:2px}
-  .hero-left{flex:1;min-width:0;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
-  .hero-value-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .hero-value{font-size:clamp(1.85rem, 8.5vw, 2.55rem);font-weight:800;letter-spacing:-.025em;
-    margin:0;line-height:1.02;font-variant-numeric:tabular-nums;color:#fff;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-main{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:-10px}
+  .hero-left{flex:1;min-width:0;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .hero-value-row{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;width:100%}
+  .hero-value{font-size:clamp(2.2rem, 10.5vw, 3.4rem);font-weight:800;letter-spacing:-.03em;
+    margin:0;line-height:.95;font-variant-numeric:tabular-nums;color:#fff;
+    white-space:nowrap;overflow:visible;text-overflow:clip;flex:0 1 auto;min-width:0;}
   .hero-pct-badge{
+    flex-shrink:0;
     font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;
     background:rgba(163,230,53,.22);color:#d9f99d;border:1px solid rgba(163,230,53,.35);
     font-variant-numeric:tabular-nums;
@@ -67,12 +62,22 @@
   .hero-sub{font-size:.78rem;color:rgba(255,255,255,.8);font-weight:500;display:flex;align-items:center;gap:6px;
     font-variant-numeric:tabular-nums;flex-wrap:wrap;padding-bottom:2px}
   .hero-sub .up{color:#bef264} .hero-sub .down{color:#fca5a5}
-  .hero-right{flex-shrink:0;width:86px;height:86px;position:relative;align-self:center}
-  .donut{width:100%;height:100%;display:block}
+
+  /* PIE / DONUT MÁS GRANDE Y MÁS ARRIBA */
+  .hero-right{
+    flex-shrink:0;
+    width:112px;
+    height:112px;
+    position:relative;
+    align-self:flex-start;
+    margin-top:-26px;
+    margin-right:-6px;
+  }
+  .donut{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22));}
   #donutFill{transition:stroke-dashoffset .6s ease, stroke .3s ease}
 
   .hero-meta-line{
-    margin-top:12px;font-size:.74rem;color:rgba(255,255,255,.82);
+    margin-top:8px;font-size:.74rem;color:rgba(255,255,255,.82);
     display:flex;flex-direction:column;gap:7px;
     font-variant-numeric:tabular-nums;
     padding:10px 12px;background:rgba(15,20,8,.45);
@@ -115,7 +120,6 @@
   .float-val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .float-val.green{color:var(--green)} .float-val.red{color:var(--red)}
 
-  /* BOTONES RÁPIDOS DE CAPITAL */
   .capital-actions-row{
     display:grid;grid-template-columns:1fr 1fr;gap:10px;
     margin:0 16px 12px;position:relative;z-index:10;
@@ -351,12 +355,8 @@
     <section class="hero-header">
       <div class="hero-nav-row">
         <div class="hero-greeting-block">
-          <div class="hero-greeting-small">Hola, trader</div>
+          <div class="hero-greeting-small">Hola</div>
           <div class="hero-greeting-title" id="greeting">¡Buenos días!</div>
-        </div>
-        <div class="hero-brand">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
-          trader
         </div>
       </div>
 
@@ -374,7 +374,7 @@
             <circle id="donutFill" cx="60" cy="60" r="50" fill="none" stroke="#A3E635" stroke-width="13"
               stroke-dasharray="314.159" stroke-dashoffset="314.159" stroke-linecap="round"
               transform="rotate(-90 60 60)"/>
-            <text id="donutPct" x="60" y="67" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">0%</text>
+            <text id="donutPct" x="60" y="68" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">0%</text>
           </svg>
         </div>
       </div>
@@ -421,7 +421,6 @@
       </div>
     </div>
 
-    <!-- BOTONES RÁPIDOS DE CAPITAL -->
     <div class="capital-actions-row">
       <button class="cap-btn add" onclick="openModal('deposit')">＋ Agregar capital</button>
       <button class="cap-btn withdraw" onclick="openModal('withdraw')">－ Sacar capital</button>
@@ -658,7 +657,6 @@
   </nav>
 </div>
 
-<!-- MODAL OPERACIÓN / CAPITAL -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -802,6 +800,37 @@ function dateStrAfterDays(days){
   return `${y}-${m}-${d}`;
 }
 
+let heroFitRaf = null;
+function fitHeroValue(){
+  const el = $('heroValue');
+  if(!el) return;
+  const row = el.closest('.hero-value-row');
+  const badge = $('heroPctBadge');
+  if(!row) return;
+
+  el.style.fontSize = '';
+  const rowW = row.getBoundingClientRect().width;
+  const gap = 8;
+  const badgeW = badge ? badge.getBoundingClientRect().width : 0;
+  const avail = rowW - badgeW - gap - 1;
+  if(!(avail > 10)) return;
+
+  let size = parseFloat(getComputedStyle(el).fontSize) || 40;
+  const minSize = 16;
+  el.style.fontSize = size + 'px';
+
+  let guard = 0;
+  while(el.scrollWidth > avail && size > minSize && guard < 200){
+    size -= 1;
+    el.style.fontSize = size + 'px';
+    guard++;
+  }
+}
+function scheduleHeroFit(){
+  if(heroFitRaf) cancelAnimationFrame(heroFitRaf);
+  heroFitRaf = requestAnimationFrame(()=>{ heroFitRaf = null; fitHeroValue(); });
+}
+
 function ensureMetas(){
   if(!Array.isArray(state.metas) || state.metas.length===0){
     state.metas=[{id:Date.now(), monto:Number(state.metaMonto)||1000, createdAt:todayStr()}];
@@ -852,7 +881,6 @@ function load(){
   ensureMetas();
 }
 
-/* CORE: soporta trade, deposit y withdraw */
 function computeTimeline(){
   const sorted=[...state.items].sort((a,b)=>{
     const da=a.fecha||'', db=b.fecha||'';
@@ -1082,7 +1110,9 @@ function renderHome(){
   $('accEfectividad').textContent=pct(efectividad);
   $('accMinimo').textContent=money(minimo);
   $('accRealEf').textContent=`${totalReal} / ${totalEf}`;
+
   renderStatBars();
+  scheduleHeroFit();
 }
 
 function renderHistory(){
@@ -1335,7 +1365,6 @@ function renderAll(){
   if($('view-proyeccion').classList.contains('active')) renderProyeccion();
 }
 
-/* MODAL MODO TRADE / DEPOSIT / WITHDRAW */
 function applyModalMode(mode){
   modalMode = mode;
   document.querySelectorAll('#segModo button').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
@@ -1420,6 +1449,7 @@ function switchView(view){
   const el=$('view-'+view); if(el) el.classList.add('active');
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
   if(view==='proyeccion'){ document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active')); renderProyeccion(); }
+  if(view==='inicio'){ scheduleHeroFit(); }
   window.scrollTo({top:0, behavior:'instant'});
 }
 window.openProyeccion=function(from){ proyeccionFrom=from||'inicio'; switchView('proyeccion'); };
@@ -1472,7 +1502,6 @@ $('formTrade').addEventListener('submit', e=>{
     return;
   }
 
-  /* TRADE */
   const real=Number($('realizados').value)||0;
   const ef=Number($('efectivos').value)||0;
   if(ef>real){ alert('Los trades efectivos no pueden ser mayores que los trades realizados.'); return; }
@@ -1584,7 +1613,6 @@ $('btnBell2').addEventListener('click', ()=>{
 });
 $('accountCard').addEventListener('click', ()=>switchView('historial'));
 
-/* PROYECCIÓN EVENTOS */
 document.querySelectorAll('#segBase button').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('#segBase button').forEach(b=>b.classList.remove('active'));
@@ -1605,6 +1633,8 @@ document.querySelectorAll('.proj-day-pill').forEach(btn=>{
     save(); updateProjDayPills(); renderProyeccion();
   });
 });
+
+window.addEventListener('resize', scheduleHeroFit);
 
 (function setGreeting(){
   const h=new Date().getHours();
