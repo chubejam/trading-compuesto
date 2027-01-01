@@ -104,7 +104,7 @@
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   #view-inicio{padding:0}
 
-  .floating-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-22px 16px 14px;position:relative;z-index:10;}
+  .floating-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-22px 16px 10px;position:relative;z-index:10;}
   .float-pill-card{background:#fff;border-radius:22px;padding:12px 14px;border:1px solid #EEF0F3;
     box-shadow:0 8px 22px rgba(17,24,39,.08);display:flex;flex-direction:column;gap:6px;cursor:pointer;}
   .float-top{display:flex;align-items:center;justify-content:space-between}
@@ -114,6 +114,22 @@
   .float-arrow{color:#9CA3AF;font-size:.9rem;font-weight:700}
   .float-val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .float-val.green{color:var(--green)} .float-val.red{color:var(--red)}
+
+  /* BOTONES RÁPIDOS DE CAPITAL */
+  .capital-actions-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin:0 16px 12px;position:relative;z-index:10;
+  }
+  .cap-btn{
+    border:1px solid #EEF0F3;background:#fff;border-radius:16px;
+    padding:10px 12px;font-size:.78rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.04);
+    transition:transform .12s;
+  }
+  .cap-btn:active{transform:scale(.96)}
+  .cap-btn.add{color:#059669;background:#F0FDF4;border-color:#DCFCE7}
+  .cap-btn.withdraw{color:#DC2626;background:#FEF2F2;border-color:#FEE2E2}
 
   .pills-row{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;}
   .pills-row::-webkit-scrollbar{display:none}
@@ -172,11 +188,12 @@
   .hist-item:last-child{border-bottom:0}
   .hist-left{flex:1;min-width:0}
   .hist-amount{font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;}
-  .hist-amount.green{color:var(--green)} .hist-amount.red{color:var(--red)}
+  .hist-amount.green{color:var(--green)} .hist-amount.red{color:var(--red)} .hist-amount.blue{color:var(--blue)}
   .badge{display:inline-block;padding:1px 6px;border-radius:6px;font-size:.64rem;font-weight:800;}
   .badge-ok{background:var(--green-bg);color:var(--green)}
   .badge-bad{background:var(--red-bg);color:var(--red)}
   .badge-warn{background:var(--amber-bg);color:#B45309}
+  .badge-info{background:var(--blue-bg);color:var(--blue)}
   .hist-sub{font-size:.73rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .hist-right{text-align:right;flex-shrink:0}
   .hist-cap{font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--text)}
@@ -208,7 +225,7 @@
   .btn-danger{background:var(--red-bg);color:var(--red)}
   .btn-full{grid-column:span 2}
   .btn-full-width{width:100%;margin-top:12px}
-  .green{color:var(--green)} .red{color:var(--red)} .yellow{color:var(--amber)}
+  .green{color:var(--green)} .red{color:var(--red)} .yellow{color:var(--amber)} .blue{color:var(--blue)}
 
   .meta-item{padding:10px 0;border-bottom:1px dashed #E5E7EB;font-size:.82rem}
   .meta-item:last-child{border-bottom:0}
@@ -258,13 +275,21 @@
   .form-row input:disabled{opacity:.7}
   .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .segmented{display:flex;background:#F3F4F6;border-radius:14px;padding:4px;gap:4px;}
-  .segmented button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:10px;
-    font-weight:700;font-size:.88rem;cursor:pointer;transition:all .15s;}
+  .segmented button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 6px;border-radius:10px;
+    font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s;}
   .segmented button.active[data-val="ganancia"]{background:var(--green-bg);color:var(--green)}
   .segmented button.active[data-val="perdida"]{background:var(--red-bg);color:var(--red)}
   .segmented button.active[data-val="inicial"]{background:var(--dark);color:#fff}
   .segmented button.active[data-val="actual"]{background:var(--dark);color:#fff}
   .segmented button.active[data-val="custom"]{background:var(--dark);color:#fff}
+
+  .mode-segmented{display:flex;background:#F3F4F6;border-radius:14px;padding:4px;gap:4px;margin-bottom:14px;}
+  .mode-segmented button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:10px;
+    font-weight:700;font-size:.8rem;cursor:pointer;transition:all .15s;}
+  .mode-segmented button.active[data-mode="trade"]{background:var(--dark);color:#fff}
+  .mode-segmented button.active[data-mode="deposit"]{background:var(--green-bg);color:var(--green)}
+  .mode-segmented button.active[data-mode="withdraw"]{background:var(--red-bg);color:var(--red)}
+
   .preview{margin-top:6px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;}
   .preview.green{color:var(--green)} .preview.red{color:var(--red)}
   .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -396,6 +421,12 @@
       </div>
     </div>
 
+    <!-- BOTONES RÁPIDOS DE CAPITAL -->
+    <div class="capital-actions-row">
+      <button class="cap-btn add" onclick="openModal('deposit')">＋ Agregar capital</button>
+      <button class="cap-btn withdraw" onclick="openModal('withdraw')">－ Sacar capital</button>
+    </div>
+
     <div class="pills-row" id="pillsRow"></div>
 
     <div class="account-card" id="accountCard">
@@ -468,8 +499,11 @@
     <h3 style="margin:10px 0 12px;font-size:1.15rem;font-weight:800">Análisis de rendimiento</h3>
     <div class="panel-card">
       <div class="stat-row"><span class="k">Capital inicial</span><span class="v" id="anCapitalInicial">$0.00</span></div>
+      <div class="stat-row"><span class="k">Aportes de capital</span><span class="v green" id="anAportes">$0.00</span></div>
+      <div class="stat-row"><span class="k">Retiros de capital</span><span class="v red" id="anRetiros">$0.00</span></div>
+      <div class="stat-row"><span class="k">Capital neto aportado</span><span class="v" id="anNetoAportado">$0.00</span></div>
       <div class="stat-row"><span class="k">Capital actual</span><span class="v" id="anCapitalActual">$0.00</span></div>
-      <div class="stat-row"><span class="k">Ganancia neta acumulada</span><span class="v green" id="anGananciaNeta">$0.00</span></div>
+      <div class="stat-row"><span class="k">Ganancia por trading</span><span class="v green" id="anGananciaNeta">$0.00</span></div>
       <div class="stat-row"><span class="k">Rentabilidad compuesta</span><span class="v green" id="anRentabilidad">0.00%</span></div>
       <div class="stat-row"><span class="k">Total transacciones</span><span class="v" id="anTrans">0</span></div>
       <div class="stat-row"><span class="k">Trades realizados / efectivos</span><span class="v" id="anRealEf">0 / 0</span></div>
@@ -608,7 +642,7 @@
       </span>
       <span class="nav-label">Historial</span>
     </button>
-    <button class="nav-fab-center" id="navFab" aria-label="Agregar trade">+</button>
+    <button class="nav-fab-center" id="navFab" aria-label="Agregar">+</button>
     <button class="nav-item" data-view="analisis">
       <span class="nav-pill">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
@@ -624,44 +658,58 @@
   </nav>
 </div>
 
+<!-- MODAL OPERACIÓN / CAPITAL -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <div class="modal-header">
-      <h3>Registrar operación</h3>
+      <h3 id="modalTitle">Registrar operación</h3>
       <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
     </div>
+
+    <div class="mode-segmented" id="segModo">
+      <button type="button" data-mode="trade" class="active">Trade</button>
+      <button type="button" data-mode="deposit">＋ Capital</button>
+      <button type="button" data-mode="withdraw">－ Retiro</button>
+    </div>
+
     <form id="formTrade">
       <div class="form-row">
         <label>Fecha</label>
         <input id="fecha" type="date" required>
       </div>
-      <div class="form-row">
+
+      <div class="form-row" id="rowResultado">
         <label>Resultado</label>
         <div class="segmented" id="segResultado">
           <button type="button" data-val="ganancia" class="active">▲ Ganancia</button>
           <button type="button" data-val="perdida">▼ Pérdida</button>
         </div>
       </div>
+
       <div class="form-row">
-        <label>Monto en USD</label>
+        <label id="labelMonto">Monto en USD</label>
         <input id="monto" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" required>
         <div class="preview" id="previewMonto">Ingresa un monto para calcular el % equivalente</div>
       </div>
-      <div class="form-row-2">
+
+      <div class="form-row-2" id="rowTrades">
         <div><label>Trades realizados</label><input id="realizados" type="number" min="0" step="1" inputmode="numeric" value="1"></div>
         <div><label>Trades efectivos</label><input id="efectivos" type="number" min="0" step="1" inputmode="numeric" value="1"></div>
       </div>
-      <div class="form-row">
+
+      <div class="form-row" id="rowTrans">
         <label>Transacciones del día</label>
         <input id="transacciones" type="number" min="0" step="1" inputmode="numeric" value="1">
       </div>
+
       <div class="form-row">
-        <label>Notas (opcional)</label>
+        <label id="labelNotas">Notas (opcional)</label>
         <input id="notas" type="text" placeholder="Activo, estrategia, par...">
       </div>
+
       <div class="modal-actions">
         <button type="button" class="btn btn-light" id="btnCancelar">Cancelar</button>
-        <button type="submit" class="btn btn-dark">Guardar trade</button>
+        <button type="submit" class="btn btn-dark" id="btnGuardar">Guardar trade</button>
       </div>
     </form>
   </div>
@@ -707,6 +755,7 @@ let currentFilter = 'ALL';
 let proyeccionFrom = 'inicio';
 let projRowsCache = [];
 let projBaseCache = 0;
+let modalMode = 'trade';
 
 const money = n => { const v = Number(n)||0; return '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
 const smartMoney = n => { const v=Number(n)||0; const a=Math.abs(v);
@@ -803,6 +852,7 @@ function load(){
   ensureMetas();
 }
 
+/* CORE: soporta trade, deposit y withdraw */
 function computeTimeline(){
   const sorted=[...state.items].sort((a,b)=>{
     const da=a.fecha||'', db=b.fecha||'';
@@ -811,17 +861,53 @@ function computeTimeline(){
   });
   let capital=Number(state.capitalInicial)||0;
   const timeline=[];
-  for(const item of sorted){
-    let amount;
-    if(typeof item.amount==='number') amount=item.amount;
-    else if(typeof item.pct==='number') amount=capital*item.pct/100;
-    else amount=0;
-    const gainPct=capital>0?(amount/capital)*100:0;
-    const finalCap=capital+amount;
-    timeline.push({...item, amount, pct:gainPct, capitalBefore:capital, ganancia:amount, capitalFinal:finalCap});
-    capital=finalCap;
+  let totalTradingPnL=0, totalDeposits=0, totalWithdrawals=0;
+  let totalTrans=0, totalReal=0, totalEf=0;
+
+  for(const raw of sorted){
+    const kind = raw.kind || 'trade';
+    const capBefore = capital;
+    let amount = 0;
+
+    if(kind === 'trade'){
+      if(typeof raw.amount === 'number') amount = raw.amount;
+      else if(typeof raw.pct === 'number') amount = capBefore * raw.pct / 100;
+      else amount = 0;
+      totalTradingPnL += amount;
+      totalTrans += Number(raw.transacciones)||0;
+      totalReal += Number(raw.realizados)||0;
+      totalEf += Number(raw.efectivos)||0;
+    } else if(kind === 'deposit'){
+      amount = Math.abs(Number(raw.amount)||0);
+      totalDeposits += amount;
+    } else if(kind === 'withdraw'){
+      amount = -Math.abs(Number(raw.amount)||0);
+      totalWithdrawals += Math.abs(amount);
+    }
+
+    const gainPct = kind === 'trade' ? (capBefore > 0 ? (amount / capBefore) * 100 : 0) : 0;
+    const finalCap = capBefore + amount;
+
+    timeline.push({
+      ...raw,
+      kind,
+      amount,
+      pct: gainPct,
+      capitalBefore: capBefore,
+      ganancia: kind === 'trade' ? amount : 0,
+      capitalFinal: finalCap
+    });
+    capital = finalCap;
   }
-  return {timeline, capitalActual:capital};
+
+  return {
+    timeline,
+    capitalActual: capital,
+    totalTradingPnL,
+    totalDeposits,
+    totalWithdrawals,
+    totalTrans, totalReal, totalEf
+  };
 }
 
 function computeGoalHistory(){
@@ -877,7 +963,7 @@ function getFilteredTimeline(){
 }
 
 function renderStatBars(){
-  const {timeline, capitalActual}=computeTimeline();
+  const {timeline, capitalActual, totalTradingPnL}=computeTimeline();
   const meta=Number(state.metaMonto)||0;
   const riesgo=Number(state.riesgoPct)||0;
 
@@ -887,13 +973,17 @@ function renderStatBars(){
   $('sbMetaFill').style.width = metaPct.toFixed(1)+'%';
 
   let totalReal=0,totalEf=0;
-  for(const it of timeline){ totalReal+=Number(it.realizados)||0; totalEf+=Number(it.efectivos)||0; }
+  for(const it of timeline){
+    if(it.kind==='trade'){
+      totalReal+=Number(it.realizados)||0;
+      totalEf+=Number(it.efectivos)||0;
+    }
+  }
   const efPct=totalReal>0?(totalEf/totalReal)*100:0;
   $('sbEfVal').textContent=efPct.toFixed(0)+'%';
   $('sbEfFill').style.width=Math.min(100,efPct).toFixed(1)+'%';
 
-  const totalGain=capitalActual-state.capitalInicial;
-  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
+  const totalGainPct=state.capitalInicial>0?(totalTradingPnL/state.capitalInicial)*100:0;
   let reqPct=0;
   if(meta>0 && state.capitalInicial>0 && meta>state.capitalInicial) reqPct=(meta/state.capitalInicial-1)*100;
   let rentProgress=0;
@@ -905,7 +995,10 @@ function renderStatBars(){
   $('sbRiskVal').textContent=pct(riesgo);
   let lastLossPct=0, foundLoss=false;
   for(const it of timeline){
-    if(it.amount<0){ foundLoss=true; lastLossPct=it.capitalBefore>0?(Math.abs(it.amount)/it.capitalBefore)*100:0; }
+    if(it.kind==='trade' && it.amount<0){
+      foundLoss=true;
+      lastLossPct=it.capitalBefore>0?(Math.abs(it.amount)/it.capitalBefore)*100:0;
+    }
   }
   const riskUsed = riesgo>0?Math.min(100,(lastLossPct/riesgo)*100):(foundLoss?100:0);
   $('sbRiskFill').style.width = (foundLoss?riskUsed:0).toFixed(1)+'%';
@@ -922,18 +1015,17 @@ function renderStatBars(){
 }
 
 function renderHome(){
-  const {timeline: fullTimeline, capitalActual}=computeTimeline();
+  const {timeline: fullTimeline, capitalActual, totalTradingPnL, totalTrans, totalReal, totalEf}=computeTimeline();
   const {timeline: filtered}=getFilteredTimeline();
-  const totalGain=capitalActual-state.capitalInicial;
-  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
+  const totalGainPct = state.capitalInicial>0 ? (totalTradingPnL/state.capitalInicial)*100 : 0;
 
   $('heroValue').textContent=money(capitalActual);
   $('heroPctBadge').textContent=signedPct(totalGainPct);
-  $('heroSub').innerHTML=`<span class="${totalGain>=0?'up':'down'}">${totalGain>=0?'↗':'↘'}</span>
-    <span id="heroSubText">Balance: ${signedMoney(totalGain)} (${signedPct(totalGainPct)})</span>`;
+  $('heroSub').innerHTML=`<span class="${totalTradingPnL>=0?'up':'down'}">${totalTradingPnL>=0?'↗':'↘'}</span>
+    <span id="heroSubText">Balance trading: ${signedMoney(totalTradingPnL)} (${signedPct(totalGainPct)})</span>`;
 
   const minimo=capitalActual*(Number(state.objetivoPct)||0)/100;
-  $('bannerTitle').textContent=totalGain>=0?'¡Excelente!':'En recuperación';
+  $('bannerTitle').textContent=totalTradingPnL>=0?'¡Excelente!':'En recuperación';
   $('bannerDesc').textContent=`Mínimo a ganar próximo trade: ${money(minimo)} (${pct(state.objetivoPct)})`;
 
   const meta=Number(state.metaMonto)||0;
@@ -975,17 +1067,18 @@ function renderHome(){
     }
   } else metaLine.style.display='none';
 
-  let ganancias=0, perdidas=0, totalReal=0, totalEf=0;
+  let ganancias=0, perdidas=0;
   for(const it of filtered){
-    if(it.amount>0) ganancias+=it.amount;
-    else if(it.amount<0) perdidas+=Math.abs(it.amount);
-    totalReal+=Number(it.realizados)||0;
-    totalEf+=Number(it.efectivos)||0;
+    if(it.kind==='trade'){
+      if(it.amount>0) ganancias+=it.amount;
+      else if(it.amount<0) perdidas+=Math.abs(it.amount);
+    }
   }
   $('cardGanancias').textContent=money(ganancias);
   $('cardPerdidas').textContent=money(perdidas);
+
   const efectividad=totalReal>0?(totalEf/totalReal)*100:0;
-  $('accBadge').textContent=fullTimeline.length;
+  $('accBadge').textContent=totalTrans || fullTimeline.filter(it=>it.kind==='trade').length;
   $('accEfectividad').textContent=pct(efectividad);
   $('accMinimo').textContent=money(minimo);
   $('accRealEf').textContent=`${totalReal} / ${totalEf}`;
@@ -1004,14 +1097,17 @@ function renderHistory(){
     const dateTxt=seg.reached?(seg.reachedDate?formatDate(seg.reachedDate):'Desde el inicio'):'Aún no alcanzada';
     const gain=seg.endCap-seg.startCap;
     const gainPct=seg.startCap>0?(gain/seg.startCap)*100:0;
-    const tradesReal=seg.items.reduce((s,i)=>s+(Number(i.realizados)||0),0);
-    const tradesEf=seg.items.reduce((s,i)=>s+(Number(i.efectivos)||0),0);
+
+    const tradesOnly = seg.items.filter(i=>i.kind==='trade');
+    const tradesReal=tradesOnly.reduce((s,i)=>s+(Number(i.realizados)||0),0);
+    const tradesEf=tradesOnly.reduce((s,i)=>s+(Number(i.efectivos)||0),0);
     const efPct=tradesReal>0?(tradesEf/tradesReal)*100:0;
+
     html+=`<div class="day-group goal-group">
       <div class="day-header">
         <div>
           <div class="day-date">Meta ${idx+1}: ${money(goal.monto)} ${statusBadge}</div>
-          <div class="day-meta">${dateTxt} · ${seg.items.length} operación${seg.items.length===1?'':'es'} · ${tradesReal} trades (${efPct.toFixed(0)}% efec.)</div>
+          <div class="day-meta">${dateTxt} · ${seg.items.length} movimiento${seg.items.length===1?'':'s'} · ${tradesReal} trades (${efPct.toFixed(0)}% efec.)</div>
         </div>
         <div class="day-cap">${money(seg.endCap)}</div>
       </div>
@@ -1024,18 +1120,38 @@ function renderHistory(){
       html+=`<div class="goal-empty">${seg.immediate?'El capital inicial ya cubría esta meta.':'Sin movimientos todavía en esta meta.'}</div>`;
     } else {
       for(const it of seg.items){
-        const amt=it.amount, gp=it.pct;
-        const real=Number(it.realizados)||0, ef=Number(it.efectivos)||0;
-        const cumplio=amt>0 && gp>=objetivo;
-        const badge=amt!==0?(cumplio?`<span class="badge badge-ok">✓ meta</span>`:`<span class="badge badge-bad">✗</span>`):'';
-        html+=`<div class="hist-item">
-          <div class="hist-left">
-            <div class="hist-amount ${amt>=0?'green':'red'}">${signedMoney(amt)} ${badge}</div>
-            <div class="hist-sub">${formatDate(it.fecha)} · ${signedPct(gp)} · ${real} trades · ${ef} efectivos${it.notas?' · '+escapeHtml(it.notas):''}</div>
-          </div>
-          <div class="hist-right"><div class="hist-cap-lbl">Capital</div><div class="hist-cap">${money(it.capitalFinal)}</div></div>
-          <button class="hist-del" onclick="deleteItem(${it.id})" aria-label="Eliminar">×</button>
-        </div>`;
+        if(it.kind==='deposit'){
+          html+=`<div class="hist-item">
+            <div class="hist-left">
+              <div class="hist-amount blue">+${money(Math.abs(it.amount))} <span class="badge badge-info">＋ Aporte</span></div>
+              <div class="hist-sub">${formatDate(it.fecha)} · Aporte de capital${it.notas?' · '+escapeHtml(it.notas):''}</div>
+            </div>
+            <div class="hist-right"><div class="hist-cap-lbl">Capital</div><div class="hist-cap">${money(it.capitalFinal)}</div></div>
+            <button class="hist-del" onclick="deleteItem(${it.id})" aria-label="Eliminar">×</button>
+          </div>`;
+        } else if(it.kind==='withdraw'){
+          html+=`<div class="hist-item">
+            <div class="hist-left">
+              <div class="hist-amount red">−${money(Math.abs(it.amount))} <span class="badge badge-warn">－ Retiro</span></div>
+              <div class="hist-sub">${formatDate(it.fecha)} · Retiro de capital${it.notas?' · '+escapeHtml(it.notas):''}</div>
+            </div>
+            <div class="hist-right"><div class="hist-cap-lbl">Capital</div><div class="hist-cap">${money(it.capitalFinal)}</div></div>
+            <button class="hist-del" onclick="deleteItem(${it.id})" aria-label="Eliminar">×</button>
+          </div>`;
+        } else {
+          const amt=it.amount, gp=it.pct;
+          const real=Number(it.realizados)||0, ef=Number(it.efectivos)||0;
+          const cumplio=amt>0 && gp>=objetivo;
+          const badge=amt!==0?(cumplio?`<span class="badge badge-ok">✓ meta</span>`:`<span class="badge badge-bad">✗</span>`):'';
+          html+=`<div class="hist-item">
+            <div class="hist-left">
+              <div class="hist-amount ${amt>=0?'green':'red'}">${signedMoney(amt)} ${badge}</div>
+              <div class="hist-sub">${formatDate(it.fecha)} · ${signedPct(gp)} · ${real} trades · ${ef} efectivos${it.notas?' · '+escapeHtml(it.notas):''}</div>
+            </div>
+            <div class="hist-right"><div class="hist-cap-lbl">Capital</div><div class="hist-cap">${money(it.capitalFinal)}</div></div>
+            <button class="hist-del" onclick="deleteItem(${it.id})" aria-label="Eliminar">×</button>
+          </div>`;
+        }
       }
     }
     html+=`</div></div>`;
@@ -1044,23 +1160,26 @@ function renderHistory(){
 }
 
 function renderAnalisis(){
-  const {timeline, capitalActual}=computeTimeline();
-  const totalGain=capitalActual-state.capitalInicial;
-  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
-  let totalTrans=0,totalReal=0,totalEf=0,sumGan=0,countGan=0,sumPer=0,countPer=0;
+  const {timeline, capitalActual, totalTradingPnL, totalDeposits, totalWithdrawals, totalTrans, totalReal, totalEf}=computeTimeline();
+  const netoAportado = (Number(state.capitalInicial)||0) + totalDeposits - totalWithdrawals;
+  const totalGainPct=state.capitalInicial>0?(totalTradingPnL/state.capitalInicial)*100:0;
+  let sumGan=0,countGan=0,sumPer=0,countPer=0;
   for(const it of timeline){
-    totalTrans+=Number(it.transacciones)||0;
-    totalReal+=Number(it.realizados)||0;
-    totalEf+=Number(it.efectivos)||0;
-    if(it.amount>0){sumGan+=it.amount;countGan++;}
-    if(it.amount<0){sumPer+=Math.abs(it.amount);countPer++;}
+    if(it.kind==='trade'){
+      if(it.amount>0){sumGan+=it.amount;countGan++;}
+      if(it.amount<0){sumPer+=Math.abs(it.amount);countPer++;}
+    }
   }
   const efectividad=totalReal>0?(totalEf/totalReal)*100:0;
   const minimo=capitalActual*(Number(state.objetivoPct)||0)/100;
+
   $('anCapitalInicial').textContent=money(state.capitalInicial);
+  $('anAportes').textContent=money(totalDeposits);
+  $('anRetiros').textContent=money(totalWithdrawals);
+  $('anNetoAportado').textContent=money(netoAportado);
   $('anCapitalActual').textContent=money(capitalActual);
-  $('anGananciaNeta').textContent=signedMoney(totalGain);
-  $('anGananciaNeta').className='v '+(totalGain>=0?'green':'red');
+  $('anGananciaNeta').textContent=signedMoney(totalTradingPnL);
+  $('anGananciaNeta').className='v '+(totalTradingPnL>=0?'green':'red');
   $('anRentabilidad').textContent=signedPct(totalGainPct);
   $('anRentabilidad').className='v '+(totalGainPct>=0?'green':'red');
   $('anTrans').textContent=totalTrans;
@@ -1216,29 +1335,70 @@ function renderAll(){
   if($('view-proyeccion').classList.contains('active')) renderProyeccion();
 }
 
+/* MODAL MODO TRADE / DEPOSIT / WITHDRAW */
+function applyModalMode(mode){
+  modalMode = mode;
+  document.querySelectorAll('#segModo button').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
+
+  const isTrade = mode === 'trade';
+  $('modalTitle').textContent = isTrade ? 'Registrar operación' : (mode === 'deposit' ? 'Agregar capital' : 'Sacar capital');
+  $('rowResultado').style.display = isTrade ? 'block' : 'none';
+  $('rowTrades').style.display = isTrade ? 'grid' : 'none';
+  $('rowTrans').style.display = isTrade ? 'block' : 'none';
+  $('labelMonto').textContent = isTrade ? 'Monto en USD' : (mode === 'deposit' ? 'Monto a agregar (USD)' : 'Monto a retirar (USD)');
+  $('labelNotas').textContent = isTrade ? 'Notas (opcional)' : 'Motivo / nota (opcional)';
+  $('notas').placeholder = isTrade ? 'Activo, estrategia, par...' : 'Ej: Aporte mensual, retiro de ganancias...';
+  $('btnGuardar').textContent = isTrade ? 'Guardar trade' : (mode === 'deposit' ? 'Agregar capital' : 'Sacar capital');
+  updatePreview();
+}
+
 function resetModal(){
   $('fecha').value=todayStr();
   $('transacciones').value=1; $('realizados').value=1; $('efectivos').value=1;
   $('monto').value=''; $('notas').value='';
   document.querySelectorAll('#segResultado button').forEach(b=>b.classList.toggle('active', b.dataset.val==='ganancia'));
-  updatePreview();
+  applyModalMode(modalMode);
 }
-function openModal(){ resetModal(); $('modal').classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>$('monto').focus(),250); }
+function openModal(mode){
+  if(mode) modalMode = mode;
+  resetModal();
+  $('modal').classList.add('open'); document.body.style.overflow='hidden';
+  setTimeout(()=>$('monto').focus(),250);
+}
 function closeModal(){ $('modal').classList.remove('open'); document.body.style.overflow=''; }
 function getTipoResultado(){ const a=document.querySelector('#segResultado button.active'); return a?a.dataset.val:'ganancia'; }
+
 function updatePreview(){
-  const amount=parseFloat($('monto').value), tipo=getTipoResultado(), preview=$('previewMonto');
+  const amount=parseFloat($('monto').value), preview=$('previewMonto');
   const {capitalActual}=computeTimeline();
-  if(isNaN(amount)||amount<=0){ preview.textContent='Ingresa un monto para calcular el % equivalente'; preview.className='preview'; return; }
-  const signed=tipo==='perdida'?-amount:amount;
-  const pctVal=capitalActual>0?(signed/capitalActual)*100:0;
-  preview.textContent=`${tipo==='perdida'?'−':'+'}$${amount.toFixed(2)} = ${signedPct(pctVal)} sobre ${money(capitalActual)}`;
-  preview.className='preview '+(tipo==='perdida'?'red':'green');
+  if(isNaN(amount)||amount<=0){
+    preview.textContent = modalMode==='trade'
+      ? 'Ingresa un monto para calcular el % equivalente'
+      : (modalMode==='deposit' ? 'Se sumará al capital actual' : 'Se restará del capital actual');
+    preview.className='preview'; return;
+  }
+
+  if(modalMode==='deposit'){
+    const nuevo = capitalActual + amount;
+    preview.textContent = `+$${amount.toFixed(2)} → Nuevo capital: ${money(nuevo)}`;
+    preview.className = 'preview green';
+  } else if(modalMode==='withdraw'){
+    const nuevo = capitalActual - amount;
+    preview.textContent = `−$${amount.toFixed(2)} → Nuevo capital: ${money(nuevo)}`;
+    preview.className = 'preview red';
+  } else {
+    const tipo=getTipoResultado();
+    const signed=tipo==='perdida'?-amount:amount;
+    const pctVal=capitalActual>0?(signed/capitalActual)*100:0;
+    preview.textContent=`${tipo==='perdida'?'−':'+'}$${amount.toFixed(2)} = ${signedPct(pctVal)} sobre ${money(capitalActual)}`;
+    preview.className='preview '+(tipo==='perdida'?'red':'green');
+  }
 }
+
 window.deleteItem=function(id){
-  if(!confirm('¿Eliminar esta transacción?')) return;
+  if(!confirm('¿Eliminar este movimiento?')) return;
   state.items=state.items.filter(i=>i.id!==id);
-  save(); renderAll(); showToast('Transacción eliminada');
+  save(); renderAll(); showToast('Movimiento eliminado');
 };
 
 function openMetaModal(){
@@ -1265,10 +1425,14 @@ function switchView(view){
 window.openProyeccion=function(from){ proyeccionFrom=from||'inicio'; switchView('proyeccion'); };
 
 /* EVENTOS */
-$('navFab').addEventListener('click', openModal);
+$('navFab').addEventListener('click', ()=>openModal('trade'));
 $('modalClose').addEventListener('click', closeModal);
 $('btnCancelar').addEventListener('click', closeModal);
 $('modal').addEventListener('click', e=>{ if(e.target===$('modal')) closeModal(); });
+
+document.querySelectorAll('#segModo button').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyModalMode(btn.dataset.mode));
+});
 document.querySelectorAll('#segResultado button').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('#segResultado button').forEach(b=>b.classList.remove('active'));
@@ -1279,14 +1443,41 @@ $('monto').addEventListener('input', updatePreview);
 
 $('formTrade').addEventListener('submit', e=>{
   e.preventDefault();
+  const montoVal=parseFloat($('monto').value);
+  if(isNaN(montoVal)||montoVal<=0){ alert('Ingresa un monto válido mayor a 0.'); return; }
+  const {capitalActual}=computeTimeline();
+
+  if(modalMode === 'deposit'){
+    state.items.push({
+      id:Date.now(), kind:'deposit', fecha:$('fecha').value,
+      transacciones:0, realizados:0, efectivos:0,
+      amount: montoVal, notas:$('notas').value.trim()
+    });
+    save(); renderAll(); closeModal();
+    showToast(`＋ Capital agregado: ${money(montoVal)}`);
+    return;
+  }
+
+  if(modalMode === 'withdraw'){
+    if(montoVal > capitalActual){
+      if(!confirm(`El retiro ($${montoVal.toFixed(2)}) supera el capital actual (${money(capitalActual)}). ¿Continuar?`)) return;
+    }
+    state.items.push({
+      id:Date.now(), kind:'withdraw', fecha:$('fecha').value,
+      transacciones:0, realizados:0, efectivos:0,
+      amount: -montoVal, notas:$('notas').value.trim()
+    });
+    save(); renderAll(); closeModal();
+    showToast(`－ Capital retirado: ${money(montoVal)}`);
+    return;
+  }
+
+  /* TRADE */
   const real=Number($('realizados').value)||0;
   const ef=Number($('efectivos').value)||0;
   if(ef>real){ alert('Los trades efectivos no pueden ser mayores que los trades realizados.'); return; }
-  const montoVal=parseFloat($('monto').value);
-  if(isNaN(montoVal)||montoVal<=0){ alert('Ingresa un monto válido mayor a 0.'); return; }
   const tipo=getTipoResultado();
   const signedAmount=tipo==='perdida'?-montoVal:montoVal;
-  const {capitalActual}=computeTimeline();
 
   let planViolation=false;
   if(tipo==='perdida' && capitalActual>0){
@@ -1298,7 +1489,7 @@ $('formTrade').addEventListener('submit', e=>{
     if(!confirm(`La pérdida ($${montoVal.toFixed(2)}) supera el capital actual (${money(capitalActual)}). ¿Continuar?`)) return;
   }
   state.items.push({
-    id:Date.now(), fecha:$('fecha').value,
+    id:Date.now(), kind:'trade', fecha:$('fecha').value,
     transacciones:Number($('transacciones').value)||0,
     realizados:real, efectivos:ef,
     amount:signedAmount, notas:$('notas').value.trim()
@@ -1381,7 +1572,7 @@ $('fileImport').addEventListener('change', e=>{
   reader.readAsText(file); e.target.value='';
 });
 $('btnLimpiar').addEventListener('click', ()=>{
-  if(!confirm('Se borrarán todas las transacciones. ¿Continuar?')) return;
+  if(!confirm('Se borrarán todos los movimientos (trades, aportes y retiros). ¿Continuar?')) return;
   state.items=[]; currentFilter='ALL'; save(); renderAll(); showToast('Historial limpio');
 });
 
