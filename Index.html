@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1c2410">
+<title>Trading Compuesto</title>
+<style>
+  :root{
+    --bg:#F1F3F6; --card:#FFFFFF; --dark:#111315; --dark-2:#1C1F22;
+    --text:#111827; --muted:#6B7280; --border:#E5E7EB;
+    --green:#10B981; --green-bg:#E6F7F1;
+    --red:#EF4444; --red-bg:#FDECEC;
+    --blue:#3B82F6; --blue-bg:#EBF3FE;
+    --amber:#F59E0B; --amber-bg:#FEF3C7;
+    --lime:#A3E635;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --nav-h: 78px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+    background:#E5E7EB;color:var(--text);touch-action:manipulation;overscroll-behavior-y:none;
+    -webkit-font-smoothing:antialiased;}
+  input,select,textarea,button{font-family:inherit;font-size:16px}
+
+  .app-shell{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;
+    padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 34px);box-shadow:0 0 40px rgba(0,0,0,.10);overflow-x:hidden;}
+
+  /* HEADER */
+  .hero-header{
+    background:
+      radial-gradient(circle at 85% 10%, rgba(163,230,53,.32), transparent 45%),
+      radial-gradient(circle at 15% 90%, rgba(132,204,22,.25), transparent 50%),
+      linear-gradient(155deg, #141a0b 0%, #263313 42%, #4b6320 78%, #84a832 100%);
+    color:#fff;
+    padding:calc(var(--safe-top) + 16px) 18px 34px;
+    border-radius:0 0 32px 32px;
+    position:relative;
+    box-shadow:0 12px 28px rgba(24,34,10,.22);
+    width:100%;
+  }
+  .hero-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .hero-greeting-block{flex:1;margin-left:0}
+  .hero-greeting-small{font-size:.7rem;color:rgba(255,255,255,.72);font-weight:500}
+  .hero-greeting-title{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+  .hero-brand{
+    font-size:.8rem;font-weight:800;letter-spacing:.02em;
+    display:flex;align-items:center;gap:5px;color:#fff;
+    background:rgba(255,255,255,.12);padding:6px 11px;border-radius:999px;
+    backdrop-filter:blur(8px);
+  }
+
+  .hero-main{display:flex;align-items:stretch;justify-content:space-between;gap:12px;margin-top:2px}
+  .hero-left{flex:1;min-width:0;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
+  .hero-value-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hero-value{font-size:clamp(1.85rem, 8.5vw, 2.55rem);font-weight:800;letter-spacing:-.025em;
+    margin:0;line-height:1.02;font-variant-numeric:tabular-nums;color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-pct-badge{
+    font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;
+    background:rgba(163,230,53,.22);color:#d9f99d;border:1px solid rgba(163,230,53,.35);
+    font-variant-numeric:tabular-nums;
+  }
+  .hero-sub{font-size:.78rem;color:rgba(255,255,255,.8);font-weight:500;display:flex;align-items:center;gap:6px;
+    font-variant-numeric:tabular-nums;flex-wrap:wrap;padding-bottom:2px}
+  .hero-sub .up{color:#bef264} .hero-sub .down{color:#fca5a5}
+  .hero-right{flex-shrink:0;width:86px;height:86px;position:relative;align-self:center}
+  .donut{width:100%;height:100%;display:block}
+  #donutFill{transition:stroke-dashoffset .6s ease, stroke .3s ease}
+
+  .hero-meta-line{
+    margin-top:12px;font-size:.74rem;color:rgba(255,255,255,.82);
+    display:flex;flex-direction:column;gap:7px;
+    font-variant-numeric:tabular-nums;
+    padding:10px 12px;background:rgba(15,20,8,.45);
+    border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+  }
+  .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+  .meta-row + .meta-row{border-top:1px dashed rgba(255,255,255,.12);padding-top:7px;}
+  .meta-line-label{color:rgba(255,255,255,.78)}
+  .meta-line-label b{color:#fff;font-weight:800}
+  .meta-line-sub{color:rgba(255,255,255,.75)}
+  .meta-line-sub.gold{color:#fde047;font-weight:800}
+  .meta-days-label{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.72)}
+  .meta-days-label svg{opacity:.85}
+  .meta-days-val{font-weight:800;color:#bef264;font-variant-numeric:tabular-nums;}
+  .meta-days-val .sub-date{font-weight:600;color:rgba(255,255,255,.7);font-size:.68rem;margin-left:4px}
+  .meta-days-val.gold{color:#fde047}
+  .meta-days-val.muted{color:rgba(255,255,255,.5);font-weight:600}
+
+  .hero-banner{margin-top:8px;background:rgba(15,20,8,.45);border-radius:14px;padding:11px 13px;
+    display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);}
+  .banner-icon{width:32px;height:32px;border-radius:50%;background:rgba(163,230,53,.2);color:#bef264;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .banner-title{font-size:.84rem;font-weight:700;color:#fff}
+  .banner-desc{font-size:.73rem;color:rgba(255,255,255,.75);margin-top:2px}
+
+  .view{display:none;padding:6px 16px 20px}
+  .view.active{display:block;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  #view-inicio{padding:0}
+
+  .floating-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-22px 16px 14px;position:relative;z-index:10;}
+  .float-pill-card{background:#fff;border-radius:22px;padding:12px 14px;border:1px solid #EEF0F3;
+    box-shadow:0 8px 22px rgba(17,24,39,.08);display:flex;flex-direction:column;gap:6px;cursor:pointer;}
+  .float-top{display:flex;align-items:center;justify-content:space-between}
+  .float-label-wrap{display:flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .dot.green{background:var(--green)} .dot.red{background:var(--red)}
+  .float-arrow{color:#9CA3AF;font-size:.9rem;font-weight:700}
+  .float-val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .float-val.green{color:var(--green)} .float-val.red{color:var(--red)}
+
+  .pills-row{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;}
+  .pills-row::-webkit-scrollbar{display:none}
+  .pill{border:1px solid var(--border);background:#fff;color:var(--text);padding:9px 16px;
+    border-radius:999px;font-size:.82rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .15s;}
+  .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+  .account-card{background:var(--card);border-radius:22px;padding:16px;border:1px solid #EEF0F3;
+    box-shadow:0 4px 14px rgba(0,0,0,.04);margin:0 16px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .acc-icon{width:40px;height:40px;border-radius:12px;background:#F3F4F6;color:var(--text);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .acc-body{flex:1;min-width:0}
+  .acc-title-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .acc-title{font-size:.92rem;font-weight:700}
+  .acc-badge{background:#F3F4F6;color:var(--muted);font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;}
+  .acc-cols{display:flex;gap:14px}
+  .acc-col-lbl{font-size:.7rem;color:var(--muted)}
+  .acc-col-val{font-size:.92rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px;}
+  .acc-col-val.green{color:var(--green)} .acc-col-val.red{color:var(--red)} .acc-col-val.amber{color:var(--amber)}
+  .acc-chevron{color:#9CA3AF;flex-shrink:0}
+
+  .stat-bars-section{margin:0 16px 16px}
+  .section-title{font-size:.88rem;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:6px;color:var(--text)}
+  .stat-bars-card{background:var(--card);border:1px solid #EEF0F3;border-radius:22px;padding:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:14px;}
+  .stat-bar-row{display:flex;flex-direction:column;gap:6px}
+  .stat-bar-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+  .sb-label{color:var(--muted);font-weight:600}
+  .sb-val{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+  .stat-bar-track{width:100%;height:9px;border-radius:999px;background:#F1F3F6;overflow:hidden}
+  .stat-bar-fill{height:100%;border-radius:999px;transition:width .5s ease}
+  .stat-bar-fill.green{background:linear-gradient(90deg,#22C55E,#A3E635)}
+  .stat-bar-fill.blue{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+  .stat-bar-fill.amber{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+  .stat-bar-fill.red{background:linear-gradient(90deg,#EF4444,#F87171)}
+  .sb-risk-note{font-size:.68rem;color:var(--muted);margin-top:-4px}
+  .sb-risk-note.red{color:var(--red)}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;
+    padding:calc(var(--safe-top) + 14px) 16px 8px;background:var(--bg);position:sticky;top:0;z-index:30;}
+  .topbar-title{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;}
+  .icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--text);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;}
+  .icon-btn:active{background:#E5E7EB}
+
+  .three-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+  .day-group{background:var(--card);border:1px solid #EEF0F3;border-radius:20px;margin-bottom:12px;
+    overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .day-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
+    background:#FAFBFD;border-bottom:1px solid #EEF0F3;}
+  .day-date{font-weight:700;font-size:.9rem;text-transform:capitalize}
+  .day-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
+  .day-cap{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;font-size:.92rem}
+  .day-items{padding:2px 0}
+  .hist-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #F3F4F6;}
+  .hist-item:last-child{border-bottom:0}
+  .hist-left{flex:1;min-width:0}
+  .hist-amount{font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;}
+  .hist-amount.green{color:var(--green)} .hist-amount.red{color:var(--red)}
+  .badge{display:inline-block;padding:1px 6px;border-radius:6px;font-size:.64rem;font-weight:800;}
+  .badge-ok{background:var(--green-bg);color:var(--green)}
+  .badge-bad{background:var(--red-bg);color:var(--red)}
+  .badge-warn{background:var(--amber-bg);color:#B45309}
+  .hist-sub{font-size:.73rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hist-right{text-align:right;flex-shrink:0}
+  .hist-cap{font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--text)}
+  .hist-cap-lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase}
+  .hist-del{background:transparent;border:0;color:#9CA3AF;font-size:1.35rem;line-height:1;width:30px;height:30px;
+    border-radius:8px;cursor:pointer;flex-shrink:0;}
+  .hist-del:active{background:var(--red-bg);color:var(--red)}
+  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:.88rem;line-height:1.6;
+    background:var(--card);border-radius:20px;border:1px dashed #D1D5DB;}
+
+  .panel-card{background:var(--card);border:1px solid #EEF0F3;border-radius:20px;padding:16px;
+    margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .panel-card label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;font-weight:600;}
+  .panel-card input, .panel-card select{width:100%;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--border);background:#FAFBFD;color:var(--text);outline:none;}
+  .panel-card input:focus, .panel-card select:focus{border-color:var(--blue)}
+  .hint{font-size:.74rem;color:var(--muted);margin-top:8px;line-height:1.4}
+  .plan-title{font-size:.95rem;font-weight:800;margin:0 0 12px;color:var(--text)}
+  .stat-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;
+    border-bottom:1px solid #F3F4F6;font-size:.88rem;}
+  .stat-row:last-child{border-bottom:0}
+  .stat-row .k{color:var(--muted)}
+  .stat-row .v{font-weight:800;font-variant-numeric:tabular-nums}
+  .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .btn{border:0;border-radius:14px;padding:13px 14px;font-weight:700;font-size:.88rem;cursor:pointer;transition:transform .1s;}
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-light{background:#F3F4F6;color:var(--text)}
+  .btn-danger{background:var(--red-bg);color:var(--red)}
+  .btn-full{grid-column:span 2}
+  .btn-full-width{width:100%;margin-top:12px}
+  .green{color:var(--green)} .red{color:var(--red)} .yellow{color:var(--amber)}
+
+  .meta-item{padding:10px 0;border-bottom:1px dashed #E5E7EB;font-size:.82rem}
+  .meta-item:last-child{border-bottom:0}
+  .meta-item-sub{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+  .goal-summary{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;background:#F8FAFC;
+    border-bottom:1px solid #EEF0F3;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+  .goal-empty{padding:14px 16px;font-size:.78rem;color:var(--muted);text-align:center}
+
+  .bottom-nav-wrap{position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(12px + var(--safe-bottom));width:calc(100% - 28px);max-width:492px;
+    z-index:70;pointer-events:none;}
+  .bottom-nav{pointer-events:auto;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(229,231,235,.9);border-radius:999px;height:66px;padding:0 10px;
+    box-shadow:0 10px 28px rgba(17,24,39,.14);display:flex;align-items:center;justify-content:space-between;
+    overflow:visible;}
+  .nav-item{flex:1;background:transparent;border:0;color:#9CA3AF;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 0;}
+  .nav-item.active{color:var(--dark)}
+  .nav-pill{width:40px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+  .nav-item.active .nav-pill{background:#EEF0F3}
+  .nav-label{font-size:.62rem;font-weight:700}
+  .nav-fab-center{flex-shrink:0;width:54px;height:54px;border-radius:50%;
+    background:var(--lime);color:#142006;border:0;font-size:1.9rem;line-height:1;font-weight:500;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(132,204,22,.45);cursor:pointer;padding-bottom:3px;
+    margin:0 2px;margin-top:-32px;transition:transform .15s;}
+  .nav-fab-center:active{transform:scale(.92)}
+
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(17,19,21,.55);visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s;}
+  .modal.open{visibility:visible;opacity:1;transition:opacity .22s}
+  .modal-content{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;
+    padding:20px 18px calc(20px + var(--safe-bottom));transform:translateY(100%);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:92dvh;overflow-y:auto;}
+  .modal.open .modal-content{transform:translateY(0)}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .modal-header h3{margin:0;font-size:1.1rem}
+  .modal-close{background:#F3F4F6;border:0;color:var(--muted);font-size:1.5rem;line-height:1;
+    width:34px;height:34px;border-radius:50%;cursor:pointer;}
+  .form-row{margin-bottom:12px}
+  .form-row label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .form-row input, .form-row textarea{width:100%;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--border);background:#FAFBFD;color:var(--text);outline:none;}
+  .form-row input:focus{border-color:var(--dark)}
+  .form-row input:disabled{opacity:.7}
+  .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .segmented{display:flex;background:#F3F4F6;border-radius:14px;padding:4px;gap:4px;}
+  .segmented button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:10px;
+    font-weight:700;font-size:.88rem;cursor:pointer;transition:all .15s;}
+  .segmented button.active[data-val="ganancia"]{background:var(--green-bg);color:var(--green)}
+  .segmented button.active[data-val="perdida"]{background:var(--red-bg);color:var(--red)}
+  .segmented button.active[data-val="inicial"]{background:var(--dark);color:#fff}
+  .segmented button.active[data-val="actual"]{background:var(--dark);color:#fff}
+  .segmented button.active[data-val="custom"]{background:var(--dark);color:#fff}
+  .preview{margin-top:6px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .preview.green{color:var(--green)} .preview.red{color:var(--red)}
+  .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+
+  .toast{position:fixed;bottom:calc(var(--nav-h) + 24px);left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--dark);color:#fff;padding:10px 18px;border-radius:999px;font-size:.82rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:all .25s;z-index:120;white-space:nowrap;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .milestone-card{background:var(--card);border:1px solid #EEF0F3;border-radius:16px;padding:12px 8px;
+    text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.03);}
+  .milestone-card .ml-label{font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .milestone-card .ml-days{font-size:.62rem;color:#9CA3AF;margin-top:2px;}
+  .milestone-card .ml-value{font-size:.95rem;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.1;}
+  .milestone-card .ml-gain{font-size:.68rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--green);}
+
+  .table-wrap{overflow-x:hidden; max-height:460px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    border-radius:12px; border:1px solid #F3F4F6;}
+  .proj-table{width:100%; border-collapse:collapse; font-size:.68rem; table-layout:fixed;}
+  .proj-table th, .proj-table td{padding:8px 3px; text-align:right; border-bottom:1px solid #F3F4F6;
+    font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:clip;}
+  .proj-table th{color:var(--muted); font-weight:700; font-size:.62rem; text-transform:uppercase;
+    letter-spacing:.02em; position:sticky; top:0; background:#FAFBFD; z-index:2;}
+  .proj-table th:nth-child(1), .proj-table td:nth-child(1){width:34%; text-align:left;}
+  .proj-table th:nth-child(2), .proj-table td:nth-child(2){width:23%;}
+  .proj-table th:nth-child(3), .proj-table td:nth-child(3){width:21%;}
+  .proj-table th:nth-child(4), .proj-table td:nth-child(4){width:22%;}
+  .proj-table tr.milestone{background:var(--green-bg);}
+  .proj-table tr.milestone td{font-weight:800; color:var(--green);}
+  .proj-table tr.milestone td:first-child{color:var(--green);}
+  .proj-table .day-cell{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .proj-table .day-num{font-weight:700; font-size:.7rem; display:flex; align-items:center; gap:4px;}
+  .proj-table .ms-tag{background:var(--green); color:#fff; font-size:.55rem; font-weight:800;
+    padding:0 4px; border-radius:4px; line-height:1.4;}
+  .proj-table .day-date{font-size:.58rem; color:var(--muted); font-weight:500;}
+  .proj-table tr.milestone .day-date{color:var(--green);}
+  .proj-table .gain-pos{color:var(--green); font-weight:700;}
+
+  .chart-wrap{width:100%; height:170px; position:relative;}
+  .chart-wrap svg{display:block; width:100%; height:100%;}
+  .chart-note{font-size:.68rem; color:var(--muted); text-align:center; margin-top:6px;}
+
+  .back-row{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .back-row .icon-btn{width:36px; height:36px;}
+  .back-row h3{margin:0; font-size:1.15rem; font-weight:700;}
+
+  .storage-warn{
+    display:none;margin:0 16px 12px;padding:10px 12px;border-radius:14px;
+    background:#FEF3C7;color:#92400E;font-size:.74rem;line-height:1.4;border:1px solid #FDE68A;
+  }
+  .storage-warn.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <main id="view-inicio" class="view active">
+    <section class="hero-header">
+      <div class="hero-nav-row">
+        <div class="hero-greeting-block">
+          <div class="hero-greeting-small">Hola, trader</div>
+          <div class="hero-greeting-title" id="greeting">¡Buenos días!</div>
+        </div>
+        <div class="hero-brand">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          trader
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-left">
+          <div class="hero-value-row">
+            <div class="hero-value" id="heroValue">$0.00</div>
+            <span class="hero-pct-badge" id="heroPctBadge">+0.00%</span>
+          </div>
+          <div class="hero-sub" id="heroSub"><span class="up">↗</span><span id="heroSubText">Balance: $0.00</span></div>
+        </div>
+        <div class="hero-right">
+          <svg viewBox="0 0 120 120" class="donut">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
+            <circle id="donutFill" cx="60" cy="60" r="50" fill="none" stroke="#A3E635" stroke-width="13"
+              stroke-dasharray="314.159" stroke-dashoffset="314.159" stroke-linecap="round"
+              transform="rotate(-90 60 60)"/>
+            <text id="donutPct" x="60" y="67" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-meta-line" id="heroMetaLine">
+        <div class="meta-row">
+          <span class="meta-line-label">Meta <b id="metaGoalLabel">$1,000.00</b></span>
+          <span class="meta-line-sub" id="metaSub">Faltan $1,000.00</span>
+        </div>
+        <div class="meta-row" id="metaDaysRow">
+          <span class="meta-days-label">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span id="metaDaysLabelText">Días al 8.00% diario</span>
+          </span>
+          <span class="meta-days-val" id="metaDays">—</span>
+        </div>
+      </div>
+
+      <div class="hero-banner">
+        <div class="banner-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div>
+          <div class="banner-title" id="bannerTitle">¡Excelente!</div>
+          <div class="banner-desc" id="bannerDesc">Próximo objetivo mínimo: $0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="floating-two">
+      <div class="float-pill-card" onclick="switchView('historial')">
+        <div class="float-top">
+          <div class="float-label-wrap"><span class="dot green"></span>Ganancias</div>
+          <span class="float-arrow">›</span>
+        </div>
+        <div class="float-val green" id="cardGanancias">$0.00</div>
+      </div>
+      <div class="float-pill-card" onclick="switchView('historial')">
+        <div class="float-top">
+          <div class="float-label-wrap"><span class="dot red"></span>Pérdidas</div>
+          <span class="float-arrow">›</span>
+        </div>
+        <div class="float-val red" id="cardPerdidas">$0.00</div>
+      </div>
+    </div>
+
+    <div class="pills-row" id="pillsRow"></div>
+
+    <div class="account-card" id="accountCard">
+      <div class="acc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-title-row">
+          <span class="acc-title">Mis trades</span>
+          <span class="acc-badge" id="accBadge">0</span>
+        </div>
+        <div class="acc-cols">
+          <div><div class="acc-col-lbl">Efectividad</div><div class="acc-col-val green" id="accEfectividad">0%</div></div>
+          <div><div class="acc-col-lbl">Mín. próximo</div><div class="acc-col-val amber" id="accMinimo">$0.00</div></div>
+          <div><div class="acc-col-lbl">Real / Efec</div><div class="acc-col-val red" id="accRealEf">0 / 0</div></div>
+        </div>
+      </div>
+      <div class="acc-chevron">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <div class="stat-bars-section">
+      <h4 class="section-title">📊 Estadísticas rápidas</h4>
+      <div class="stat-bars-card">
+        <div class="stat-bar-row">
+          <div class="stat-bar-top">
+            <span class="sb-label">Progreso de meta</span>
+            <span class="sb-val" id="sbMetaVal">0%</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill green" id="sbMetaFill" style="width:0%"></div></div>
+        </div>
+        <div class="stat-bar-row">
+          <div class="stat-bar-top">
+            <span class="sb-label">Efectividad de trades</span>
+            <span class="sb-val" id="sbEfVal">0%</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill blue" id="sbEfFill" style="width:0%"></div></div>
+        </div>
+        <div class="stat-bar-row">
+          <div class="stat-bar-top">
+            <span class="sb-label">Rentabilidad vs meta</span>
+            <span class="sb-val" id="sbRentVal">0%</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill amber" id="sbRentFill" style="width:0%"></div></div>
+        </div>
+        <div class="stat-bar-row">
+          <div class="stat-bar-top">
+            <span class="sb-label">Riesgo por operación</span>
+            <span class="sb-val" id="sbRiskVal">2.00%</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill red" id="sbRiskFill" style="width:0%"></div></div>
+          <div class="sb-risk-note" id="sbRiskNote">Sin pérdidas registradas</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-historial" class="view">
+    <div class="topbar" style="position:static;padding:10px 0 8px;background:transparent">
+      <h3 style="margin:0;font-size:1.15rem;font-weight:800">Historial de metas</h3>
+      <button class="icon-btn" id="btnBell2" aria-label="Resumen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+    </div>
+    <div id="historyList"></div>
+  </main>
+
+  <main id="view-analisis" class="view">
+    <h3 style="margin:10px 0 12px;font-size:1.15rem;font-weight:800">Análisis de rendimiento</h3>
+    <div class="panel-card">
+      <div class="stat-row"><span class="k">Capital inicial</span><span class="v" id="anCapitalInicial">$0.00</span></div>
+      <div class="stat-row"><span class="k">Capital actual</span><span class="v" id="anCapitalActual">$0.00</span></div>
+      <div class="stat-row"><span class="k">Ganancia neta acumulada</span><span class="v green" id="anGananciaNeta">$0.00</span></div>
+      <div class="stat-row"><span class="k">Rentabilidad compuesta</span><span class="v green" id="anRentabilidad">0.00%</span></div>
+      <div class="stat-row"><span class="k">Total transacciones</span><span class="v" id="anTrans">0</span></div>
+      <div class="stat-row"><span class="k">Trades realizados / efectivos</span><span class="v" id="anRealEf">0 / 0</span></div>
+      <div class="stat-row"><span class="k">Efectividad global</span><span class="v green" id="anEfectividad">0%</span></div>
+      <div class="stat-row"><span class="k">Promedio por trade ganado</span><span class="v green" id="anPromGanancia">$0.00</span></div>
+      <div class="stat-row"><span class="k">Promedio por trade perdido</span><span class="v red" id="anPromPerdida">$0.00</span></div>
+      <div class="stat-row"><span class="k">Mínimo a ganar próximo trade</span><span class="v yellow" id="anMinimo">$0.00</span></div>
+    </div>
+    <button class="btn btn-dark" style="width:100%" onclick="openProyeccion('analisis')">📈 Ver proyección de crecimiento</button>
+  </main>
+
+  <main id="view-metas" class="view">
+    <h3 style="margin:10px 0 12px;font-size:1.15rem;font-weight:800">Metas y Ajustes</h3>
+
+    <div class="storage-warn" id="storageWarn">
+      ⚠ El almacenamiento local está bloqueado en esta vista previa. Para que los datos se guarden entre sesiones, abre este archivo en Safari/Chrome o publícalo en un hosting (GitHub Pages, Netlify).
+    </div>
+
+    <div class="panel-card">
+      <label>Capital inicial (USD)</label>
+      <input id="inputCapital" type="number" step="0.01" inputmode="decimal" placeholder="50">
+      <div class="hint">Es el punto de partida desde el cual se calcula todo el interés compuesto.</div>
+    </div>
+
+    <div class="panel-card">
+      <h4 class="plan-title">Plan de acción</h4>
+      <label>Objetivo por trade (%)</label>
+      <input id="inputObjetivo" type="number" step="0.01" inputmode="decimal" placeholder="8">
+      <div class="hint">Se usa para el mínimo a ganar del próximo trade, el badge de cumplimiento y los días estimados a la meta.</div>
+      <div style="margin-top:14px">
+        <label>Riesgo por operación (%)</label>
+        <input id="inputRiesgo" type="number" step="0.01" min="0" inputmode="decimal" placeholder="2">
+        <div class="hint">Máximo % de pérdida permitido por trade. Si una pérdida lo supera, se te avisará.</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <label>Meta de capital actual (USD)</label>
+      <input id="inputMeta" type="number" step="0.01" inputmode="decimal" placeholder="1000">
+      <div class="hint">Objetivo de capital vigente. Cuando lo alcances, agrega una nueva meta.</div>
+      <button class="btn btn-dark btn-full-width" id="btnAgregarMeta">＋ Agregar nueva meta</button>
+      <div id="metasList" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="btn-grid">
+        <button class="btn btn-dark" id="btnExportar">Exportar JSON</button>
+        <button class="btn btn-light" id="btnImportar">Importar JSON</button>
+        <button class="btn btn-danger btn-full" id="btnLimpiar">Borrar todas las transacciones</button>
+      </div>
+      <input id="fileImport" type="file" accept=".json" hidden>
+    </div>
+  </main>
+
+  <main id="view-proyeccion" class="view">
+    <div class="back-row" style="margin-top:10px">
+      <button class="icon-btn" onclick="switchView(proyeccionFrom)" aria-label="Volver">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <h3>Proyección compuesta</h3>
+    </div>
+
+    <div class="panel-card">
+      <label>Capital base</label>
+      <div class="segmented" id="segBase">
+        <button type="button" data-val="inicial" class="active">Inicial</button>
+        <button type="button" data-val="actual">Actual</button>
+        <button type="button" data-val="custom">Personal</button>
+      </div>
+      <input id="projCustomBase" type="number" step="0.01" inputmode="decimal" placeholder="Capital personalizado" style="margin-top:8px; display:none">
+
+      <div style="margin-top:12px">
+        <label>% de ganancia diario</label>
+        <input id="projPct" type="number" step="0.01" min="0" inputmode="decimal" value="8">
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Días a proyectar</label>
+        <div class="pills-row" style="padding:4px 0 2px 0">
+          <button type="button" class="pill proj-day-pill" data-days="30">30 días</button>
+          <button type="button" class="pill proj-day-pill" data-days="180">180 días</button>
+          <button type="button" class="pill proj-day-pill" data-days="365">365 días</button>
+        </div>
+      </div>
+
+      <button class="btn btn-dark" id="btnCalcularProj" style="width:100%; margin-top:12px">Recalcular</button>
+      <div class="hint" id="projBaseInfo">Capital base: —</div>
+    </div>
+
+    <div class="three-cols" id="projMilestones"></div>
+
+    <div class="panel-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+        <span style="font-size:.85rem; font-weight:700">Curva de crecimiento</span>
+        <span style="font-size:.68rem; color:var(--muted)">Escala logarítmica</span>
+      </div>
+      <div class="chart-wrap" id="projChartWrap"></div>
+      <div class="chart-note" id="projChartNote"></div>
+    </div>
+
+    <div class="panel-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <span style="font-size:.85rem; font-weight:700">Día por día</span>
+        <span style="font-size:.72rem; color:var(--muted)" id="projCount">—</span>
+      </div>
+      <div class="table-wrap">
+        <table class="proj-table">
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Capital</th>
+              <th>Gan. día</th>
+              <th>Gan. acum.</th>
+            </tr>
+          </thead>
+          <tbody id="projTableBody"></tbody>
+        </table>
+      </div>
+      <div class="hint" id="projTableHint">Desliza verticalmente dentro de la tabla para ver todos los días.</div>
+    </div>
+  </main>
+
+</div>
+
+<div class="bottom-nav-wrap">
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="inicio">
+      <span class="nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      </span>
+      <span class="nav-label">Inicio</span>
+    </button>
+    <button class="nav-item" data-view="historial">
+      <span class="nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      </span>
+      <span class="nav-label">Historial</span>
+    </button>
+    <button class="nav-fab-center" id="navFab" aria-label="Agregar trade">+</button>
+    <button class="nav-item" data-view="analisis">
+      <span class="nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+      </span>
+      <span class="nav-label">Análisis</span>
+    </button>
+    <button class="nav-item" data-view="metas">
+      <span class="nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>
+      </span>
+      <span class="nav-label">Metas</span>
+    </button>
+  </nav>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Registrar operación</h3>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+    </div>
+    <form id="formTrade">
+      <div class="form-row">
+        <label>Fecha</label>
+        <input id="fecha" type="date" required>
+      </div>
+      <div class="form-row">
+        <label>Resultado</label>
+        <div class="segmented" id="segResultado">
+          <button type="button" data-val="ganancia" class="active">▲ Ganancia</button>
+          <button type="button" data-val="perdida">▼ Pérdida</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Monto en USD</label>
+        <input id="monto" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" required>
+        <div class="preview" id="previewMonto">Ingresa un monto para calcular el % equivalente</div>
+      </div>
+      <div class="form-row-2">
+        <div><label>Trades realizados</label><input id="realizados" type="number" min="0" step="1" inputmode="numeric" value="1"></div>
+        <div><label>Trades efectivos</label><input id="efectivos" type="number" min="0" step="1" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="form-row">
+        <label>Transacciones del día</label>
+        <input id="transacciones" type="number" min="0" step="1" inputmode="numeric" value="1">
+      </div>
+      <div class="form-row">
+        <label>Notas (opcional)</label>
+        <input id="notas" type="text" placeholder="Activo, estrategia, par...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="btn btn-dark">Guardar trade</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="metaModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Agregar nueva meta</h3>
+      <button class="modal-close" id="metaModalClose" aria-label="Cerrar">×</button>
+    </div>
+    <form id="formNuevaMeta">
+      <div class="form-row">
+        <label>Meta actual</label>
+        <input id="metaActualInfo" type="text" disabled>
+      </div>
+      <div class="form-row">
+        <label>Nueva meta de capital (USD)</label>
+        <input id="nuevaMetaMonto" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Ej: 2000" required>
+        <div class="preview" id="previewNuevaMeta">Debe ser mayor a la meta actual</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="btnMetaCancelar">Cancelar</button>
+        <button type="submit" class="btn btn-dark">Guardar meta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'diario_trading_compuesto_v4';
+let storageAvailable = true;
+
+let state = {
+  capitalInicial: 50, objetivoPct: 8, riesgoPct: 2, metaMonto: 1000,
+  metas: [], items: [],
+  projection: { baseType: 'inicial', customBase: 50, pct: 8, days: 365 }
+};
+let currentFilter = 'ALL';
+let proyeccionFrom = 'inicio';
+let projRowsCache = [];
+let projBaseCache = 0;
+
+const money = n => { const v = Number(n)||0; return '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+const smartMoney = n => { const v=Number(n)||0; const a=Math.abs(v);
+  if(a>=1e12) return (v/1e12).toFixed(2)+'T';
+  if(a>=1e9) return (v/1e9).toFixed(2)+'B';
+  if(a>=1e6) return (v/1e6).toFixed(2)+'M';
+  if(a>=1e4) return (v/1e3).toFixed(2)+'K';
+  return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+const signedMoney = n => { const v=Number(n)||0; return (v>=0?'+':'−')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+const pct = n => (Number(n)||0).toFixed(2)+'%';
+const signedPct = n => (Number(n)>=0?'+':'')+(Number(n)||0).toFixed(2)+'%';
+const escapeHtml = s => String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+function formatDate(dateStr){
+  if(!dateStr) return '';
+  const parts = dateStr.split('-').map(Number);
+  if(parts.length !== 3) return dateStr;
+  const [y,m,d]=parts;
+  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return `${d} ${months[m-1]} ${y}`;
+}
+function formatMonthKey(yyyymm){
+  if(!yyyymm) return '';
+  const [y,m]=yyyymm.split('-').map(Number);
+  const months=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  return `${months[m-1]} ${y}`;
+}
+function showToast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function daysToGoal(current, meta, dailyPct){
+  const c=Number(current)||0, m=Number(meta)||0, r=(Number(dailyPct)||0)/100;
+  if(m<=0||c<=0||r<=0) return null;
+  if(c>=m) return 0;
+  return Math.ceil(Math.log(m/c)/Math.log(1+r));
+}
+function dateStrAfterDays(days){
+  const now=new Date();
+  const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+days);
+  const y=t.getFullYear(), m=String(t.getMonth()+1).padStart(2,'0'), d=String(t.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+
+function ensureMetas(){
+  if(!Array.isArray(state.metas) || state.metas.length===0){
+    state.metas=[{id:Date.now(), monto:Number(state.metaMonto)||1000, createdAt:todayStr()}];
+  }
+  state.metas.forEach(g=>{
+    if(typeof g.monto!=='number') g.monto=Number(g.monto)||0;
+    if(!g.id) g.id=Date.now()+Math.random();
+    if(!g.createdAt) g.createdAt=todayStr();
+  });
+  const last=state.metas[state.metas.length-1];
+  if(last) state.metaMonto=last.monto;
+}
+
+function save(){
+  try{
+    const last=state.metas[state.metas.length-1];
+    const payload={...state, metaMonto: last?last.monto:0};
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  }catch(e){ storageAvailable=false; }
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('diario_trading_compuesto_v3');
+    if(raw){
+      const data=JSON.parse(raw);
+      if(data && Array.isArray(data.items)){
+        state.capitalInicial=Number(data.capitalInicial)||50;
+        state.objetivoPct=Number(data.objetivoPct)||8;
+        state.riesgoPct=(typeof data.riesgoPct==='number')?data.riesgoPct:2;
+        state.metaMonto=Number(data.metaMonto)||1000;
+        state.metas = Array.isArray(data.metas) && data.metas.length
+          ? data.metas.map(g=>({id:g.id||Date.now()+Math.random(), monto:Number(g.monto)||0, createdAt:g.createdAt||todayStr()}))
+          : [];
+        state.items=data.items;
+        if(data.projection){
+          state.projection={
+            baseType:data.projection.baseType||'inicial',
+            customBase:Number(data.projection.customBase)||state.capitalInicial,
+            pct:Number(data.projection.pct)||state.objetivoPct,
+            days:Number(data.projection.days)||365
+          };
+        } else {
+          state.projection.pct=state.objetivoPct;
+        }
+      }
+    }
+  }catch(e){ storageAvailable=false; }
+  ensureMetas();
+}
+
+function computeTimeline(){
+  const sorted=[...state.items].sort((a,b)=>{
+    const da=a.fecha||'', db=b.fecha||'';
+    if(da!==db) return da.localeCompare(db);
+    return (a.id||0)-(b.id||0);
+  });
+  let capital=Number(state.capitalInicial)||0;
+  const timeline=[];
+  for(const item of sorted){
+    let amount;
+    if(typeof item.amount==='number') amount=item.amount;
+    else if(typeof item.pct==='number') amount=capital*item.pct/100;
+    else amount=0;
+    const gainPct=capital>0?(amount/capital)*100:0;
+    const finalCap=capital+amount;
+    timeline.push({...item, amount, pct:gainPct, capitalBefore:capital, ganancia:amount, capitalFinal:finalCap});
+    capital=finalCap;
+  }
+  return {timeline, capitalActual:capital};
+}
+
+function computeGoalHistory(){
+  ensureMetas();
+  const {timeline, capitalActual}=computeTimeline();
+  const goals=state.metas, segments=[];
+  let startIdx=0;
+  const cap0=Number(state.capitalInicial)||0;
+  for(let g=0; g<goals.length; g++){
+    const goal=goals[g];
+    const segStartCap = startIdx===0 ? cap0 : (timeline[startIdx-1]?timeline[startIdx-1].capitalFinal:cap0);
+    if(segStartCap>=goal.monto){
+      segments.push({goal, reached:true, reachedDate:null, immediate:true, items:[], startCap:segStartCap, endCap:segStartCap});
+      continue;
+    }
+    let reachedIdx=-1;
+    for(let i=startIdx;i<timeline.length;i++){
+      if(timeline[i].capitalFinal>=goal.monto){reachedIdx=i;break;}
+    }
+    if(reachedIdx===-1){
+      const segItems=timeline.slice(startIdx);
+      segments.push({goal, reached:false, reachedDate:null, immediate:false, items:segItems, startCap:segStartCap, endCap:capitalActual});
+      for(let k=g+1;k<goals.length;k++){
+        segments.push({goal:goals[k], reached:false, reachedDate:null, immediate:false, items:[], startCap:capitalActual, endCap:capitalActual});
+      }
+      break;
+    } else {
+      const segItems=timeline.slice(startIdx, reachedIdx+1);
+      const endCap=timeline[reachedIdx].capitalFinal;
+      segments.push({goal, reached:true, reachedDate:timeline[reachedIdx].fecha, immediate:false, items:segItems, startCap:segStartCap, endCap});
+      startIdx=reachedIdx+1;
+    }
+  }
+  return {segments, timeline, capitalActual};
+}
+
+function renderPills(){
+  const row=$('pillsRow');
+  const {timeline}=computeTimeline();
+  const months=new Set();
+  for(const it of timeline) if(it.fecha && it.fecha.length>=7) months.add(it.fecha.slice(0,7));
+  const sortedMonths=Array.from(months).sort().reverse();
+  let html=`<button class="pill ${currentFilter==='ALL'?'active':''}" data-filter="ALL">Todos</button>`;
+  for(const m of sortedMonths) html+=`<button class="pill ${currentFilter===m?'active':''}" data-filter="${m}">${formatMonthKey(m)}</button>`;
+  if(sortedMonths.length===0) html+=`<button class="pill" data-filter="NONE">Sin meses</button>`;
+  row.innerHTML=html;
+  row.querySelectorAll('.pill').forEach(btn=>btn.addEventListener('click',()=>{currentFilter=btn.dataset.filter;renderAll();}));
+}
+function getFilteredTimeline(){
+  const {timeline, capitalActual}=computeTimeline();
+  if(currentFilter==='ALL'||currentFilter==='NONE') return {timeline, capitalActual};
+  return {timeline: timeline.filter(it=>(it.fecha||'').slice(0,7)===currentFilter), capitalActual};
+}
+
+function renderStatBars(){
+  const {timeline, capitalActual}=computeTimeline();
+  const meta=Number(state.metaMonto)||0;
+  const riesgo=Number(state.riesgoPct)||0;
+
+  let metaPct=0;
+  if(meta>0) metaPct=Math.max(0,Math.min(100,(capitalActual/meta)*100));
+  $('sbMetaVal').textContent = meta>0 ? metaPct.toFixed(0)+'%' : '—';
+  $('sbMetaFill').style.width = metaPct.toFixed(1)+'%';
+
+  let totalReal=0,totalEf=0;
+  for(const it of timeline){ totalReal+=Number(it.realizados)||0; totalEf+=Number(it.efectivos)||0; }
+  const efPct=totalReal>0?(totalEf/totalReal)*100:0;
+  $('sbEfVal').textContent=efPct.toFixed(0)+'%';
+  $('sbEfFill').style.width=Math.min(100,efPct).toFixed(1)+'%';
+
+  const totalGain=capitalActual-state.capitalInicial;
+  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
+  let reqPct=0;
+  if(meta>0 && state.capitalInicial>0 && meta>state.capitalInicial) reqPct=(meta/state.capitalInicial-1)*100;
+  let rentProgress=0;
+  if(reqPct>0) rentProgress=Math.max(0,Math.min(100,(totalGainPct/reqPct)*100));
+  else if(meta>0 && capitalActual>=meta) rentProgress=100;
+  $('sbRentVal').textContent=signedPct(totalGainPct);
+  $('sbRentFill').style.width=rentProgress.toFixed(1)+'%';
+
+  $('sbRiskVal').textContent=pct(riesgo);
+  let lastLossPct=0, foundLoss=false;
+  for(const it of timeline){
+    if(it.amount<0){ foundLoss=true; lastLossPct=it.capitalBefore>0?(Math.abs(it.amount)/it.capitalBefore)*100:0; }
+  }
+  const riskUsed = riesgo>0?Math.min(100,(lastLossPct/riesgo)*100):(foundLoss?100:0);
+  $('sbRiskFill').style.width = (foundLoss?riskUsed:0).toFixed(1)+'%';
+  if(!foundLoss){
+    $('sbRiskNote').textContent='Sin pérdidas registradas';
+    $('sbRiskNote').className='sb-risk-note';
+  } else if(riesgo>0 && lastLossPct>riesgo){
+    $('sbRiskNote').textContent=`⚠ Última pérdida ${lastLossPct.toFixed(2)}% excedió el plan (máx ${riesgo.toFixed(2)}%)`;
+    $('sbRiskNote').className='sb-risk-note red';
+  } else {
+    $('sbRiskNote').textContent=`Última pérdida ${lastLossPct.toFixed(2)}% dentro del plan (máx ${riesgo.toFixed(2)}%)`;
+    $('sbRiskNote').className='sb-risk-note';
+  }
+}
+
+function renderHome(){
+  const {timeline: fullTimeline, capitalActual}=computeTimeline();
+  const {timeline: filtered}=getFilteredTimeline();
+  const totalGain=capitalActual-state.capitalInicial;
+  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
+
+  $('heroValue').textContent=money(capitalActual);
+  $('heroPctBadge').textContent=signedPct(totalGainPct);
+  $('heroSub').innerHTML=`<span class="${totalGain>=0?'up':'down'}">${totalGain>=0?'↗':'↘'}</span>
+    <span id="heroSubText">Balance: ${signedMoney(totalGain)} (${signedPct(totalGainPct)})</span>`;
+
+  const minimo=capitalActual*(Number(state.objetivoPct)||0)/100;
+  $('bannerTitle').textContent=totalGain>=0?'¡Excelente!':'En recuperación';
+  $('bannerDesc').textContent=`Mínimo a ganar próximo trade: ${money(minimo)} (${pct(state.objetivoPct)})`;
+
+  const meta=Number(state.metaMonto)||0;
+  const metaLine=$('heroMetaLine');
+  if(meta>0){
+    metaLine.style.display='flex';
+    const progress=Math.max(0,Math.min(capitalActual/meta,1));
+    const pctP=progress*100;
+    const C=314.159, dash=C*(1-progress);
+    const circle=$('donutFill');
+    circle.style.strokeDashoffset=dash;
+    let color='#A3E635';
+    if(progress>=1) color='#FACC15';
+    else if(progress<0.25) color='#38BDF8';
+    circle.style.stroke=color;
+    $('donutPct').textContent=pctP>=100?'100%':pctP.toFixed(0)+'%';
+    $('metaGoalLabel').textContent=money(meta);
+    const faltan=Math.max(meta-capitalActual,0);
+    const dailyPct=Number(state.objetivoPct)||0;
+    $('metaDaysLabelText').textContent=`Días al ${pct(dailyPct)} diario`;
+    if(progress>=1){
+      $('metaSub').textContent='🎉 ¡Meta cumplida!';
+      $('metaSub').className='meta-line-sub gold';
+      $('metaDays').textContent='Hoy · 0 días';
+      $('metaDays').className='meta-days-val gold';
+    } else {
+      $('metaSub').textContent=`Faltan ${money(faltan)}`;
+      $('metaSub').className='meta-line-sub';
+      const days=daysToGoal(capitalActual,meta,dailyPct);
+      if(days===null){
+        $('metaDays').textContent='—';
+        $('metaDays').className='meta-days-val muted';
+      } else {
+        const dayWord=days===1?'día':'días';
+        const dateLabel=formatDate(dateStrAfterDays(days));
+        $('metaDays').innerHTML=`~${days} ${dayWord}<span class="sub-date">· ${dateLabel}</span>`;
+        $('metaDays').className='meta-days-val';
+      }
+    }
+  } else metaLine.style.display='none';
+
+  let ganancias=0, perdidas=0, totalReal=0, totalEf=0;
+  for(const it of filtered){
+    if(it.amount>0) ganancias+=it.amount;
+    else if(it.amount<0) perdidas+=Math.abs(it.amount);
+    totalReal+=Number(it.realizados)||0;
+    totalEf+=Number(it.efectivos)||0;
+  }
+  $('cardGanancias').textContent=money(ganancias);
+  $('cardPerdidas').textContent=money(perdidas);
+  const efectividad=totalReal>0?(totalEf/totalReal)*100:0;
+  $('accBadge').textContent=fullTimeline.length;
+  $('accEfectividad').textContent=pct(efectividad);
+  $('accMinimo').textContent=money(minimo);
+  $('accRealEf').textContent=`${totalReal} / ${totalEf}`;
+  renderStatBars();
+}
+
+function renderHistory(){
+  const {segments}=computeGoalHistory();
+  const container=$('historyList');
+  if(!segments.length){ container.innerHTML='<div class="empty">Aún no hay metas definidas.</div>'; return; }
+  const objetivo=Number(state.objetivoPct)||0;
+  let html='';
+  segments.forEach((seg, idx)=>{
+    const goal=seg.goal;
+    const statusBadge=seg.reached?`<span class="badge badge-ok">✓ alcanzada</span>`:`<span class="badge badge-warn">en progreso</span>`;
+    const dateTxt=seg.reached?(seg.reachedDate?formatDate(seg.reachedDate):'Desde el inicio'):'Aún no alcanzada';
+    const gain=seg.endCap-seg.startCap;
+    const gainPct=seg.startCap>0?(gain/seg.startCap)*100:0;
+    const tradesReal=seg.items.reduce((s,i)=>s+(Number(i.realizados)||0),0);
+    const tradesEf=seg.items.reduce((s,i)=>s+(Number(i.efectivos)||0),0);
+    const efPct=tradesReal>0?(tradesEf/tradesReal)*100:0;
+    html+=`<div class="day-group goal-group">
+      <div class="day-header">
+        <div>
+          <div class="day-date">Meta ${idx+1}: ${money(goal.monto)} ${statusBadge}</div>
+          <div class="day-meta">${dateTxt} · ${seg.items.length} operación${seg.items.length===1?'':'es'} · ${tradesReal} trades (${efPct.toFixed(0)}% efec.)</div>
+        </div>
+        <div class="day-cap">${money(seg.endCap)}</div>
+      </div>
+      <div class="goal-summary">
+        <span>Inicio: ${money(seg.startCap)}</span>
+        <span class="${gain>=0?'green':'red'}">${signedMoney(gain)} (${signedPct(gainPct)})</span>
+      </div>
+      <div class="day-items">`;
+    if(seg.items.length===0){
+      html+=`<div class="goal-empty">${seg.immediate?'El capital inicial ya cubría esta meta.':'Sin movimientos todavía en esta meta.'}</div>`;
+    } else {
+      for(const it of seg.items){
+        const amt=it.amount, gp=it.pct;
+        const real=Number(it.realizados)||0, ef=Number(it.efectivos)||0;
+        const cumplio=amt>0 && gp>=objetivo;
+        const badge=amt!==0?(cumplio?`<span class="badge badge-ok">✓ meta</span>`:`<span class="badge badge-bad">✗</span>`):'';
+        html+=`<div class="hist-item">
+          <div class="hist-left">
+            <div class="hist-amount ${amt>=0?'green':'red'}">${signedMoney(amt)} ${badge}</div>
+            <div class="hist-sub">${formatDate(it.fecha)} · ${signedPct(gp)} · ${real} trades · ${ef} efectivos${it.notas?' · '+escapeHtml(it.notas):''}</div>
+          </div>
+          <div class="hist-right"><div class="hist-cap-lbl">Capital</div><div class="hist-cap">${money(it.capitalFinal)}</div></div>
+          <button class="hist-del" onclick="deleteItem(${it.id})" aria-label="Eliminar">×</button>
+        </div>`;
+      }
+    }
+    html+=`</div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+function renderAnalisis(){
+  const {timeline, capitalActual}=computeTimeline();
+  const totalGain=capitalActual-state.capitalInicial;
+  const totalGainPct=state.capitalInicial>0?(totalGain/state.capitalInicial)*100:0;
+  let totalTrans=0,totalReal=0,totalEf=0,sumGan=0,countGan=0,sumPer=0,countPer=0;
+  for(const it of timeline){
+    totalTrans+=Number(it.transacciones)||0;
+    totalReal+=Number(it.realizados)||0;
+    totalEf+=Number(it.efectivos)||0;
+    if(it.amount>0){sumGan+=it.amount;countGan++;}
+    if(it.amount<0){sumPer+=Math.abs(it.amount);countPer++;}
+  }
+  const efectividad=totalReal>0?(totalEf/totalReal)*100:0;
+  const minimo=capitalActual*(Number(state.objetivoPct)||0)/100;
+  $('anCapitalInicial').textContent=money(state.capitalInicial);
+  $('anCapitalActual').textContent=money(capitalActual);
+  $('anGananciaNeta').textContent=signedMoney(totalGain);
+  $('anGananciaNeta').className='v '+(totalGain>=0?'green':'red');
+  $('anRentabilidad').textContent=signedPct(totalGainPct);
+  $('anRentabilidad').className='v '+(totalGainPct>=0?'green':'red');
+  $('anTrans').textContent=totalTrans;
+  $('anRealEf').textContent=`${totalReal} / ${totalEf}`;
+  $('anEfectividad').textContent=pct(efectividad);
+  $('anPromGanancia').textContent=countGan>0?money(sumGan/countGan):'$0.00';
+  $('anPromPerdida').textContent=countPer>0?money(sumPer/countPer):'$0.00';
+  $('anMinimo').textContent=money(minimo);
+}
+
+function renderMetasList(){
+  ensureMetas();
+  const cont=$('metasList'); if(!cont) return;
+  const {segments, capitalActual}=computeGoalHistory();
+  let html='';
+  segments.forEach((seg, idx)=>{
+    const g=seg.goal;
+    const badge=seg.reached?'<span class="badge badge-ok">✓ alcanzada</span>':'<span class="badge badge-warn">en curso</span>';
+    let sub;
+    if(seg.reached) sub=seg.reachedDate?`Alcanzada el ${formatDate(seg.reachedDate)}`:'Cubierta por el capital inicial';
+    else { const faltan=Math.max(g.monto-capitalActual,0); sub=`Faltan ${money(faltan)}`; }
+    html+=`<div class="meta-item"><div><b>Meta ${idx+1}: ${money(g.monto)}</b> ${badge}</div><div class="meta-item-sub">${sub}</div></div>`;
+  });
+  cont.innerHTML=html;
+}
+function renderMetas(){
+  ensureMetas();
+  $('inputCapital').value=state.capitalInicial;
+  $('inputObjetivo').value=state.objetivoPct;
+  $('inputRiesgo').value=state.riesgoPct;
+  $('inputMeta').value=state.metaMonto;
+  renderMetasList();
+  $('storageWarn').classList.toggle('show', !storageAvailable);
+}
+
+function getProjBaseCapital(){
+  const t=state.projection.baseType;
+  if(t==='inicial') return Number(state.capitalInicial)||0;
+  if(t==='actual') return computeTimeline().capitalActual;
+  return Number(state.projection.customBase)||0;
+}
+function computeProjection(base, dailyPct, days){
+  const r=(Number(dailyPct)||0)/100, rows=[];
+  let cap=Number(base)||0;
+  const start=new Date();
+  for(let d=1;d<=days;d++){
+    const gain=cap*r, newCap=cap+gain;
+    const dt=new Date(start); dt.setDate(dt.getDate()+d);
+    rows.push({day:d,date:dt.toISOString().slice(0,10),capStart:cap,gain,capEnd:newCap,totalGain:newCap-base});
+    cap=newCap;
+  }
+  return {rows, base, finalCapital:cap, totalGain:cap-base};
+}
+function capAtDay(base, dailyPct, days){ return base*Math.pow(1+(Number(dailyPct)||0)/100, days); }
+function renderProjMilestones(base, dailyPct){
+  const cont=$('projMilestones');
+  const ms=[{days:30,label:'1 mes'},{days:180,label:'6 meses'},{days:365,label:'1 año'}];
+  let html='';
+  for(const m of ms){
+    const val=capAtDay(base,dailyPct,m.days), gain=val-base;
+    html+=`<div class="milestone-card"><div class="ml-label">${m.label}</div><div class="ml-days">${m.days} días</div><div class="ml-value">${smartMoney(val)}</div><div class="ml-gain">+${smartMoney(gain)}</div></div>`;
+  }
+  cont.innerHTML=html;
+}
+function renderProjChart(rows, base){
+  const wrap=$('projChartWrap'), note=$('projChartNote');
+  if(rows.length<2||base<=0){
+    wrap.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.8rem;padding:50px 0">Ingresa un capital mayor a 0 y al menos 2 días</div>';
+    note.textContent=''; return;
+  }
+  const W=320,H=170,padL=8,padR=8,padT=12,padB=14;
+  const innerW=W-padL-padR, innerH=H-padT-padB;
+  const maxCap=rows[rows.length-1].capEnd, minCap=base;
+  const logMin=Math.log10(Math.max(minCap,1e-9)), logMax=Math.log10(Math.max(maxCap,1e-9));
+  const logRange=(logMax-logMin)||1;
+  const pts=rows.map((r,i)=>{
+    const x=padL+(i/(rows.length-1))*innerW;
+    const lv=Math.log10(Math.max(r.capEnd,1e-9));
+    const y=padT+innerH-((lv-logMin)/logRange)*innerH;
+    return {x,y};
+  });
+  const lineD=pts.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+  const areaD=lineD+` L${pts[pts.length-1].x.toFixed(1)},${(padT+innerH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT+innerH).toFixed(1)} Z`;
+  const msDays=[30,180,365].filter(d=>d<=rows.length);
+  let markers='';
+  for(const d of msDays){
+    const r=rows[d-1]; if(!r) continue;
+    const x=padL+((d-1)/(rows.length-1))*innerW;
+    const lv=Math.log10(Math.max(r.capEnd,1e-9));
+    const y=padT+innerH-((lv-logMin)/logRange)*innerH;
+    markers+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#10B981" stroke="#fff" stroke-width="1.4"/>`;
+  }
+  const baseY=padT+innerH;
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:100%;display:block">
+    <defs><linearGradient id="projGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.30"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${padL}" y1="${baseY}" x2="${W-padR}" y2="${baseY}" stroke="#E5E7EB" stroke-width="1"/>
+    <path d="${areaD}" fill="url(#projGrad)"/>
+    <path d="${lineD}" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${markers}
+  </svg>`;
+  note.textContent=`De ${smartMoney(base)} a ${smartMoney(maxCap)} en ${rows.length} días`;
+}
+function renderProjTable(rows){
+  const tbody=$('projTableBody'), countEl=$('projCount'), hintEl=$('projTableHint');
+  if(!rows.length){
+    tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px">Sin datos</td></tr>';
+    countEl.textContent='0 días'; hintEl.textContent=''; return;
+  }
+  const msTag={30:'1M',180:'6M',365:'1A'}, msSet=new Set([30,180,365]);
+  let html='';
+  for(const r of rows){
+    const isMs=msSet.has(r.day);
+    const tag=isMs?`<span class="ms-tag">${msTag[r.day]}</span>`:'';
+    html+=`<tr class="${isMs?'milestone':''}">
+      <td><div class="day-cell"><span class="day-num">Día ${r.day} ${tag}</span><span class="day-date">${formatDate(r.date)}</span></div></td>
+      <td>${smartMoney(r.capEnd)}</td><td class="gain-pos">+${smartMoney(r.gain)}</td><td class="gain-pos">+${smartMoney(r.totalGain)}</td>
+    </tr>`;
+  }
+  tbody.innerHTML=html;
+  countEl.textContent=`Mostrando ${rows.length} día${rows.length===1?'':'s'}`;
+  hintEl.textContent='Desliza verticalmente dentro de la tabla. Los hitos 1M / 6M / 1A están en verde.';
+}
+function updateProjDayPills(){
+  const days=Number(state.projection.days)||0;
+  document.querySelectorAll('.proj-day-pill').forEach(btn=>btn.classList.toggle('active', parseInt(btn.dataset.days,10)===days));
+}
+function renderProyeccion(){
+  const p=state.projection;
+  $('projPct').value=p.pct;
+  document.querySelectorAll('#segBase button').forEach(b=>b.classList.toggle('active', b.dataset.val===p.baseType));
+  const customInput=$('projCustomBase');
+  if(p.baseType==='custom'){ customInput.style.display='block'; customInput.value=p.customBase; }
+  else customInput.style.display='none';
+  updateProjDayPills();
+  const base=getProjBaseCapital(); projBaseCache=base;
+  $('projBaseInfo').textContent=`Capital base usado: ${money(base)} (${p.baseType==='inicial'?'Capital inicial':p.baseType==='actual'?'Capital actual':'Personalizado'})`;
+  if(base<=0||isNaN(base)){
+    $('projMilestones').innerHTML='<div style="grid-column:span 3;text-align:center;color:var(--muted);font-size:.85rem;padding:20px">Ingresa un capital base mayor a 0</div>';
+    $('projChartWrap').innerHTML=''; $('projChartNote').textContent=''; $('projTableBody').innerHTML=''; $('projCount').textContent='0 días';
+    return;
+  }
+  const pctVal=Number(p.pct)||0, days=Math.max(1,Math.min(1095,parseInt(p.days,10)||365));
+  const {rows}=computeProjection(base,pctVal,days);
+  projRowsCache=rows;
+  renderProjMilestones(base,pctVal);
+  renderProjChart(rows,base);
+  renderProjTable(rows);
+}
+
+function renderAll(){
+  ensureMetas();
+  renderPills(); renderHome(); renderHistory(); renderAnalisis(); renderMetas();
+  if($('view-proyeccion').classList.contains('active')) renderProyeccion();
+}
+
+function resetModal(){
+  $('fecha').value=todayStr();
+  $('transacciones').value=1; $('realizados').value=1; $('efectivos').value=1;
+  $('monto').value=''; $('notas').value='';
+  document.querySelectorAll('#segResultado button').forEach(b=>b.classList.toggle('active', b.dataset.val==='ganancia'));
+  updatePreview();
+}
+function openModal(){ resetModal(); $('modal').classList.add('open'); document.body.style.overflow='hidden'; setTimeout(()=>$('monto').focus(),250); }
+function closeModal(){ $('modal').classList.remove('open'); document.body.style.overflow=''; }
+function getTipoResultado(){ const a=document.querySelector('#segResultado button.active'); return a?a.dataset.val:'ganancia'; }
+function updatePreview(){
+  const amount=parseFloat($('monto').value), tipo=getTipoResultado(), preview=$('previewMonto');
+  const {capitalActual}=computeTimeline();
+  if(isNaN(amount)||amount<=0){ preview.textContent='Ingresa un monto para calcular el % equivalente'; preview.className='preview'; return; }
+  const signed=tipo==='perdida'?-amount:amount;
+  const pctVal=capitalActual>0?(signed/capitalActual)*100:0;
+  preview.textContent=`${tipo==='perdida'?'−':'+'}$${amount.toFixed(2)} = ${signedPct(pctVal)} sobre ${money(capitalActual)}`;
+  preview.className='preview '+(tipo==='perdida'?'red':'green');
+}
+window.deleteItem=function(id){
+  if(!confirm('¿Eliminar esta transacción?')) return;
+  state.items=state.items.filter(i=>i.id!==id);
+  save(); renderAll(); showToast('Transacción eliminada');
+};
+
+function openMetaModal(){
+  ensureMetas();
+  const last=state.metas[state.metas.length-1];
+  const {capitalActual}=computeTimeline();
+  const reached=last && capitalActual>=last.monto;
+  $('metaActualInfo').value=last?`${money(last.monto)} ${reached?'· ✓ alcanzada':'· en progreso'}`:'—';
+  $('nuevaMetaMonto').value='';
+  $('previewNuevaMeta').textContent=last?`Debe ser mayor a ${money(last.monto)}`:'Ingresa el monto objetivo';
+  $('previewNuevaMeta').className='preview';
+  $('metaModal').classList.add('open'); document.body.style.overflow='hidden';
+  setTimeout(()=>$('nuevaMetaMonto').focus(),250);
+}
+function closeMetaModal(){ $('metaModal').classList.remove('open'); document.body.style.overflow=''; }
+
+function switchView(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=$('view-'+view); if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  if(view==='proyeccion'){ document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active')); renderProyeccion(); }
+  window.scrollTo({top:0, behavior:'instant'});
+}
+window.openProyeccion=function(from){ proyeccionFrom=from||'inicio'; switchView('proyeccion'); };
+
+/* EVENTOS */
+$('navFab').addEventListener('click', openModal);
+$('modalClose').addEventListener('click', closeModal);
+$('btnCancelar').addEventListener('click', closeModal);
+$('modal').addEventListener('click', e=>{ if(e.target===$('modal')) closeModal(); });
+document.querySelectorAll('#segResultado button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#segResultado button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); updatePreview();
+  });
+});
+$('monto').addEventListener('input', updatePreview);
+
+$('formTrade').addEventListener('submit', e=>{
+  e.preventDefault();
+  const real=Number($('realizados').value)||0;
+  const ef=Number($('efectivos').value)||0;
+  if(ef>real){ alert('Los trades efectivos no pueden ser mayores que los trades realizados.'); return; }
+  const montoVal=parseFloat($('monto').value);
+  if(isNaN(montoVal)||montoVal<=0){ alert('Ingresa un monto válido mayor a 0.'); return; }
+  const tipo=getTipoResultado();
+  const signedAmount=tipo==='perdida'?-montoVal:montoVal;
+  const {capitalActual}=computeTimeline();
+
+  let planViolation=false;
+  if(tipo==='perdida' && capitalActual>0){
+    const lossPct=(montoVal/capitalActual)*100;
+    const riesgo=Number(state.riesgoPct)||0;
+    if(lossPct>riesgo) planViolation=true;
+  }
+  if(tipo==='perdida' && montoVal>capitalActual){
+    if(!confirm(`La pérdida ($${montoVal.toFixed(2)}) supera el capital actual (${money(capitalActual)}). ¿Continuar?`)) return;
+  }
+  state.items.push({
+    id:Date.now(), fecha:$('fecha').value,
+    transacciones:Number($('transacciones').value)||0,
+    realizados:real, efectivos:ef,
+    amount:signedAmount, notas:$('notas').value.trim()
+  });
+  save(); renderAll(); closeModal();
+  if(planViolation){
+    alert('No respetaste tu plan. Riesgo de pérdida. Sé más precavido en tu próximo trade.');
+  } else showToast('✓ Trade guardado');
+});
+
+$('inputCapital').addEventListener('change', e=>{ state.capitalInicial=Number(e.target.value)||0; save(); renderAll(); });
+$('inputObjetivo').addEventListener('change', e=>{ state.objetivoPct=Number(e.target.value)||0; save(); renderAll(); });
+$('inputRiesgo').addEventListener('change', e=>{ state.riesgoPct=Number(e.target.value)||0; save(); renderAll(); });
+$('inputMeta').addEventListener('input', e=>{
+  ensureMetas();
+  const v=Number(e.target.value)||0;
+  state.metas[state.metas.length-1].monto=v;
+  state.metaMonto=v;
+  save(); renderHome(); renderMetasList();
+});
+
+$('btnAgregarMeta').addEventListener('click', openMetaModal);
+$('metaModalClose').addEventListener('click', closeMetaModal);
+$('btnMetaCancelar').addEventListener('click', closeMetaModal);
+$('metaModal').addEventListener('click', e=>{ if(e.target===$('metaModal')) closeMetaModal(); });
+$('formNuevaMeta').addEventListener('submit', e=>{
+  e.preventDefault(); ensureMetas();
+  const last=state.metas[state.metas.length-1];
+  const val=parseFloat($('nuevaMetaMonto').value);
+  if(isNaN(val)||val<=0){ alert('Ingresa un monto válido mayor a 0.'); return; }
+  if(last && val<=last.monto){
+    if(!confirm(`La nueva meta (${money(val)}) no es mayor a la actual (${money(last.monto)}). ¿Continuar igual?`)) return;
+  }
+  const {capitalActual}=computeTimeline();
+  if(last && capitalActual<last.monto){
+    if(!confirm(`Aún no alcanzas la meta actual (${money(last.monto)}), llevas ${money(capitalActual)}. ¿Agregar nueva meta de todos modos?`)) return;
+  }
+  state.metas.push({id:Date.now(), monto:val, createdAt:todayStr()});
+  state.metaMonto=val;
+  save(); closeMetaModal(); renderAll();
+  showToast(`Nueva meta agregada: ${money(val)}`);
+});
+
+$('btnExportar').addEventListener('click', ()=>{
+  const last=state.metas[state.metas.length-1];
+  const payload={...state, metaMonto:last?last.monto:0};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`trading_compuesto_${todayStr()}.json`;
+  a.click(); URL.revokeObjectURL(url); showToast('JSON exportado');
+});
+$('btnImportar').addEventListener('click', ()=>$('fileImport').click());
+$('fileImport').addEventListener('change', e=>{
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.items)) throw new Error('Formato inválido');
+      state.capitalInicial=Number(data.capitalInicial)||50;
+      state.objetivoPct=Number(data.objetivoPct)||8;
+      state.riesgoPct=(typeof data.riesgoPct==='number')?data.riesgoPct:2;
+      state.metaMonto=Number(data.metaMonto)||1000;
+      state.metas = Array.isArray(data.metas) && data.metas.length
+        ? data.metas.map(g=>({id:g.id||Date.now()+Math.random(), monto:Number(g.monto)||0, createdAt:g.createdAt||todayStr()}))
+        : [];
+      state.items=data.items;
+      if(data.projection){
+        state.projection={
+          baseType:data.projection.baseType||'inicial',
+          customBase:Number(data.projection.customBase)||state.capitalInicial,
+          pct:Number(data.projection.pct)||state.objetivoPct,
+          days:Number(data.projection.days)||365
+        };
+      }
+      ensureMetas(); save(); renderAll(); showToast('Datos importados');
+    }catch(err){ alert('No se pudo importar: '+err.message); }
+  };
+  reader.readAsText(file); e.target.value='';
+});
+$('btnLimpiar').addEventListener('click', ()=>{
+  if(!confirm('Se borrarán todas las transacciones. ¿Continuar?')) return;
+  state.items=[]; currentFilter='ALL'; save(); renderAll(); showToast('Historial limpio');
+});
+
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click', ()=>switchView(btn.dataset.view)));
+$('btnBell2').addEventListener('click', ()=>{
+  const {capitalActual}=computeTimeline();
+  const min=capitalActual*(state.objetivoPct||0)/100;
+  showToast(`Próximo objetivo mínimo: ${money(min)}`);
+});
+$('accountCard').addEventListener('click', ()=>switchView('historial'));
+
+/* PROYECCIÓN EVENTOS */
+document.querySelectorAll('#segBase button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#segBase button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.projection.baseType=btn.dataset.val;
+    const customInput=$('projCustomBase');
+    customInput.style.display = btn.dataset.val==='custom'?'block':'none';
+    if(btn.dataset.val==='custom'){ customInput.value=state.projection.customBase; setTimeout(()=>customInput.focus(),100); }
+    save(); renderProyeccion();
+  });
+});
+$('projCustomBase').addEventListener('input', e=>{ state.projection.customBase=Number(e.target.value)||0; save(); renderProyeccion(); });
+$('projPct').addEventListener('input', e=>{ state.projection.pct=Number(e.target.value)||0; save(); renderProyeccion(); });
+$('btnCalcularProj').addEventListener('click', ()=>{ renderProyeccion(); showToast('Proyección recalculada'); });
+document.querySelectorAll('.proj-day-pill').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    state.projection.days=parseInt(btn.dataset.days,10);
+    save(); updateProjDayPills(); renderProyeccion();
+  });
+});
+
+(function setGreeting(){
+  const h=new Date().getHours();
+  $('greeting').textContent = h<12?'¡Buenos días!':(h<19?'¡Buenas tardes!':'¡Buenas noches!');
+})();
+
+load();
+renderAll();
+</script>
+</body>
+</html>
