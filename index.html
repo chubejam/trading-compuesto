@@ -556,7 +556,7 @@
         </div>
       </header>
 
-      <section class="relative z-10 flex-1 px-6 pb-7 pt-5 text-white overflow-y-auto">
+      <section class="relative z-10 flex-1 px-6 pb-7 pt-10 text-white overflow-y-auto">
         <div class="relative min-h-[340px] flex flex-col justify-start">
           <div id="loginPanel" class="form-panel">
             <h2 class="text-2xl font-bold mb-1">Iniciar sesión</h2>
@@ -626,10 +626,9 @@
           </div>
 
           <div id="authToast" class="mt-4 text-center text-xs font-medium text-[#a3e635] min-h-[18px]"></div>
-          <div id="authVersionFooter" class="mt-6 text-center text-[11px] font-semibold tracking-wider text-slate-500">Plan de Acción v1.17</div>
         </div>
       </section>
-      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.17</footer>
+      <footer class="app-version-footer" id="authVersionFooter" style="padding-bottom: calc(12px + var(--safe-bottom));">Plan de Acción v1.18</footer>
     </main>
   </div>
 
@@ -752,7 +751,7 @@
         </div>
       </div>
 
-      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.14</footer>
+      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.18</footer>
     </main>
 
     <main id="view-historial" class="view">
@@ -959,7 +958,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
   <script>
-    const APP_VERSION = 'v1.17';
+    const APP_VERSION = 'v1.18';
     const APPWRITE_ENDPOINT = 'https://nyc.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6957131e002efda1164a';
     const $ = id => document.getElementById(id);
