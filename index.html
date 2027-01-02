@@ -628,7 +628,7 @@
           <div id="authToast" class="mt-4 text-center text-xs font-medium text-[#a3e635] min-h-[18px]"></div>
         </div>
       </section>
-      <footer class="app-version-footer" id="authVersionFooter" style="padding-bottom: calc(12px + var(--safe-bottom));">Plan de Acción v1.18</footer>
+      <footer class="app-version-footer" id="authVersionFooter" style="padding-bottom: calc(12px + var(--safe-bottom));">Plan de Acción v1.20</footer>
     </main>
   </div>
 
@@ -751,7 +751,7 @@
         </div>
       </div>
 
-      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.18</footer>
+      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.20</footer>
     </main>
 
     <main id="view-historial" class="view">
@@ -956,9 +956,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2"></script>
   <script>
-    const APP_VERSION = 'v1.18';
+    const APP_VERSION = 'v1.20';
     const APPWRITE_ENDPOINT = 'https://nyc.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6957131e002efda1164a';
     const $ = id => document.getElementById(id);
@@ -1263,7 +1263,12 @@
         }
       } catch (err) {
         triggerCandleError();
-        showAuthToast('Correo o contraseña incorrectos', false);
+        const msg = err?.message || 'Error al conectar con Appwrite';
+        if (msg === 'Load failed' || msg === 'Failed to fetch') {
+          showAuthToast('Bloqueo CORS/red. Verifica en Appwrite que el hostname sea chubejam.github.io', false);
+        } else {
+          showAuthToast(msg, false);
+        }
       } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
     });
 
@@ -1284,7 +1289,12 @@
         showAuthToast('Código enviado. Revisa tu correo.', true);
       } catch (err) {
         triggerCandleError();
-        showAuthToast(err?.message || 'Error al crear la cuenta', false);
+        const msg = err?.message || 'Error al crear la cuenta';
+        if (msg === 'Load failed' || msg === 'Failed to fetch') {
+          showAuthToast('Bloqueo CORS/red. Verifica en Appwrite que el hostname sea chubejam.github.io', false);
+        } else {
+          showAuthToast(msg, false);
+        }
       } finally { btn.disabled = false; btn.textContent = 'Crear cuenta y enviar código'; }
     });
 
