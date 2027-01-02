@@ -434,7 +434,7 @@
     .banner-title { font-size: 0.84rem; font-weight: 700; color: #fff; }
     .banner-desc { font-size: 0.73rem; color: rgba(255, 255, 255, 0.75); margin-top: 2px; }
 
-    .view { display: none; padding: 6px 16px 20px; }
+    .view { display: none; padding: calc(var(--safe-top) + 12px) 16px 20px; }
     .view.active { display: block; animation: fade 0.22s ease; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     #view-inicio { padding: 0; }
@@ -874,13 +874,13 @@
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Correo electrónico</label>
                 <input id="loginEmail" type="email" required placeholder="tu@correo.com"
-                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-sm outline-none focus:border-[#a3e635]" />
+                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-[16px] outline-none focus:border-[#a3e635]" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Contraseña</label>
                 <div class="relative">
                   <input id="loginPassword" type="password" required placeholder="••••••••"
-                    class="w-full px-4 py-3 pr-14 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-sm outline-none focus:border-[#a3e635]" />
+                    class="w-full px-4 py-3 pr-14 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-[16px] outline-none focus:border-[#a3e635]" />
                   <button type="button" data-toggle-pw="loginPassword"
                     class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#a3e635]">
                     Ver
@@ -910,13 +910,13 @@
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Correo electrónico</label>
                 <input id="regEmail" type="email" required placeholder="tu@correo.com"
-                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-sm outline-none focus:border-[#a3e635]" />
+                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-[16px] outline-none focus:border-[#a3e635]" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Contraseña</label>
                 <div class="relative">
                   <input id="regPassword" type="password" required minlength="8" placeholder="Mínimo 8 caracteres"
-                    class="w-full px-4 py-3 pr-14 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-sm outline-none focus:border-[#a3e635]" />
+                    class="w-full px-4 py-3 pr-14 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-[16px] outline-none focus:border-[#a3e635]" />
                   <button type="button" data-toggle-pw="regPassword"
                     class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-[#a3e635]">
                     Ver
@@ -926,7 +926,7 @@
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Confirmar contraseña</label>
                 <input id="regPasswordConfirm" type="password" required minlength="8" placeholder="Repite tu contraseña"
-                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-sm outline-none focus:border-[#a3e635]" />
+                  class="w-full px-4 py-3 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-[16px] outline-none focus:border-[#a3e635]" />
                 <div id="pwMatch" class="pw-match"></div>
               </div>
               <button type="submit" id="regBtn"
@@ -951,7 +951,7 @@
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Código de verificación</label>
                 <input id="otpCode" type="text" inputmode="numeric" maxlength="6" required placeholder="000000"
-                  class="otp-input w-full px-4 py-4 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-center text-2xl font-extrabold outline-none focus:border-[#a3e635]" />
+                  class="otp-input w-full px-4 py-4 rounded-xl bg-[#141a0b] border border-[#4b6320] text-white placeholder-slate-500 text-center text-[24px] font-extrabold outline-none focus:border-[#a3e635]" />
               </div>
               <button type="submit" id="otpBtn"
                 class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#84a832] to-[#a3e635] text-[#142006] font-extrabold text-sm shadow-lg shadow-lime-400/20 mt-2 disabled:opacity-60">
@@ -1322,31 +1322,31 @@
 
     function formatDate(dateStr) {
       if (!dateStr) return '';
-      const [y, m, d] = String(dateStr).split('-').map(Number);
-      const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      return `${d} ${months[(m || 1) - 1] || ''} ${y}`;
-    }
-    function formatMonthKey(yyyymm) {
-      const [y, m] = String(yyyymm).split('-').map(Number);
-      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-      return `${months[(m || 1) - 1] || ''} ${y}`;
-    }
-    function showToast(msg) {
-      const t = $('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+    function resetViewportZoom() {
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        const gate = $('authGate');
+        if (gate) gate.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (_) {}
     }
 
-    function showDialog(msg, { title = 'Aviso', isConfirm = false } = {}) {
-      return new Promise(resolve => {
-        const modal = $('dialogModal'), cancelBtn = $('dialogCancel'), okBtn = $('dialogOk');
-        $('dialogTitle').textContent = title;
-        $('dialogMsg').textContent = msg;
-        cancelBtn.style.display = isConfirm ? '' : 'none';
-        $('dialogActions').classList.toggle('single', !isConfirm);
-        const done = res => { modal.classList.remove('open'); okBtn.onclick = cancelBtn.onclick = null; resolve(res); };
-        okBtn.onclick = () => done(true);
-        cancelBtn.onclick = () => done(false);
-        modal.classList.add('open');
+    function unlockApp(label) {
+      resetViewportZoom();
+      $('userEmailLabel').textContent = label || 'Modo local';
+      switchView('inicio');
+      const shell = document.querySelector('.app-shell');
+      if (shell) {
+        shell.classList.remove('revealing');
+        void shell.offsetWidth;
+        shell.classList.add('revealing');
+      }
+      $('authGate').classList.add('unlocked');
+      requestAnimationFrame(() => {
+        fitHeroValue();
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       });
     }
     const showAlert = (msg, title) => showDialog(msg, { title, isConfirm: false });
@@ -1495,14 +1495,14 @@
       e.preventDefault(); showAuthToast(''); $('chartSvg').classList.remove('error');
       const code = $('otpCode').value.trim(), btn = $('otpBtn');
       if (!/^\d{6}$/.test(code)) { triggerCandleError(); showAuthToast('Ingresa el código de 6 dígitos', false); return; }
-      btn.disabled = true; btn.textContent = 'Verificando...';
-      try {
-        await account.updateEmailVerificationOTP({ userId: pendingVerifyUserId, secret: code });
-        const user = await account.get();
-        unlockApp(user.email);
-      } catch (err) {
-        triggerCandleError(); showAuthToast('Código incorrecto o expirado', false);
-      } finally { btn.disabled = false; btn.textContent = 'Verificar y entrar'; }
+    document.querySelectorAll('#authGate input').forEach(inp => {
+      inp.addEventListener('blur', () => {
+        setTimeout(() => {
+          if (window.visualViewport && window.visualViewport.scale <= 1.02) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          }
+        }, 120);
+      });
     });
 
     $('btnLogout').addEventListener('click', async () => {
