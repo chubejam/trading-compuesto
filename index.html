@@ -116,7 +116,7 @@
     .candle-chart-bg {
       position: absolute;
       inset: 0;
-      opacity: 0.85;
+      opacity: 1;
       mix-blend-mode: normal;
       transform: scale(1.03);
       transform-origin: center center;
@@ -155,7 +155,7 @@
     .title-backdrop {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 56%, rgba(255,255,255,0.08) 100%);
+      background: transparent;
       pointer-events: none;
     }
 
@@ -186,6 +186,21 @@
     .pw-match.ok { color: #a3e635; }
     .pw-match.bad { color: #f87171; }
     .otp-input { letter-spacing: 0.45em; padding-left: 0.7em; }
+
+    /* ===== TRAZO BLANCO PARA LOGO Y TÍTULO ===== */
+    .brand-logo-stroke {
+      box-shadow: 0 0 0 4.5px #ffffff, 0 0 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .brand-title-stroke {
+      paint-order: stroke fill;
+      -webkit-text-stroke: 6px #ffffff;
+    }
+
+    .brand-subtitle-stroke {
+      paint-order: stroke fill;
+      -webkit-text-stroke: 4.5px #ffffff;
+    }
 
     /* ===== APP PRINCIPAL (DASHBOARD) ===== */
     .app-shell {
@@ -533,10 +548,10 @@
 
       <header class="relative z-30 h-[28%] flex flex-col items-center justify-center px-6 text-[#141a0b]" style="padding-top: var(--safe-top);">
         <div class="flex items-center justify-center gap-3 relative z-10">
-          <div class="w-11 h-11 rounded-2xl bg-[#141a0b] text-[#a3e635] flex items-center justify-center font-extrabold text-base shadow-lg shadow-lime-400/40">PA</div>
+          <div class="brand-logo-stroke w-11 h-11 rounded-2xl bg-[#141a0b] text-[#a3e635] flex items-center justify-center font-extrabold text-base">PA</div>
           <div>
-            <h1 class="text-3xl font-extrabold text-[#141a0b] tracking-tight leading-none">Plan de Acción</h1>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-emerald-700 mt-1">Trading Compuesto</p>
+            <h1 class="brand-title-stroke text-3xl font-extrabold text-[#141a0b] tracking-tight leading-none">Plan de Acción</h1>
+            <p class="brand-subtitle-stroke text-[11px] font-bold uppercase tracking-widest text-emerald-700 mt-1">Trading Compuesto</p>
           </div>
         </div>
       </header>
@@ -611,9 +626,10 @@
           </div>
 
           <div id="authToast" class="mt-4 text-center text-xs font-medium text-[#a3e635] min-h-[18px]"></div>
-          <div id="authVersionFooter" class="mt-6 text-center text-[11px] font-semibold tracking-wider text-slate-500">Plan de Acción v1.14</div>
+          <div id="authVersionFooter" class="mt-6 text-center text-[11px] font-semibold tracking-wider text-slate-500">Plan de Acción v1.17</div>
         </div>
       </section>
+      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.17</footer>
     </main>
   </div>
 
@@ -943,7 +959,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
   <script>
-    const APP_VERSION = 'v1.14';
+    const APP_VERSION = 'v1.17';
     const APPWRITE_ENDPOINT = 'https://nyc.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6957131e002efda1164a';
     const $ = id => document.getElementById(id);
