@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plan de Acción" />
+  <meta name="application-name" content="Plan de Acción" />
   <meta name="theme-color" content="#141a0b" />
-  <title>Plan de Acción – Trading Compuesto</title>
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
+  <link id="pwaManifest" rel="manifest" />
+  <title>Plan de Acción</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -28,7 +32,7 @@
       --amber-bg: #FEF3C7;
       --lime: #A3E635;
       --lime-dark: #84a832;
-      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-top: max(env(safe-area-inset-top, 0px), 28px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --nav-h: 78px;
     }
@@ -74,8 +78,31 @@
 
     #authGate.unlocked {
       opacity: 0;
-      transform: translateY(-16px);
+      clip-path: circle(0% at 50% 0%);
+      transform: scale(1.03);
       pointer-events: none;
+      transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.18s, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #authGate {
+      clip-path: circle(150% at 50% 0%);
+    }
+
+    .app-shell.revealing {
+      animation: homeReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes homeReveal {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.96) translateY(18px);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
     }
 
     .auth-frame {
@@ -238,7 +265,7 @@
         radial-gradient(circle at 15% 90%, rgba(132, 204, 22, 0.25), transparent 50%),
         linear-gradient(155deg, #141a0b 0%, #263313 42%, #4b6320 78%, #84a832 100%);
       color: #fff;
-      padding: calc(var(--safe-top) + 14px) 16px 34px;
+      padding: calc(var(--safe-top) + 18px) 16px 34px;
       border-radius: 0 0 32px 32px;
       position: relative;
       box-shadow: 0 -140px 0 0 #141a0b, 0 12px 28px rgba(24, 34, 10, 0.22);
@@ -1393,6 +1420,12 @@
 
     function unlockApp(label) {
       $('userEmailLabel').textContent = label || 'Modo local';
+      const shell = document.querySelector('.app-shell');
+      if (shell) {
+        shell.classList.remove('revealing');
+        void shell.offsetWidth;
+        shell.classList.add('revealing');
+      }
       $('authGate').classList.add('unlocked');
       fitHeroValue();
     }
@@ -1731,6 +1764,39 @@
     (function () {
       const h = new Date().getHours();
       $('greeting').textContent = h < 12 ? '¡Buenos días!' : (h < 19 ? '¡Buenas tardes!' : '¡Buenas noches!');
+    })();
+
+    (function setupHomeScreenAssets() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#141a0b"/>
+            <stop offset="60%" stop-color="#263313"/>
+            <stop offset="100%" stop-color="#4b6320"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+        <rect x="76" y="76" width="360" height="360" rx="84" fill="rgba(163,230,53,0.12)" stroke="rgba(163,230,53,0.35)" stroke-width="6"/>
+        <text x="256" y="295" text-anchor="middle" fill="#A3E635" font-family="Inter, -apple-system, sans-serif" font-size="168" font-weight="900" letter-spacing="-8">PA</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+      const touchIcon = $('appleTouchIcon');
+      if (touchIcon) touchIcon.href = iconUrl;
+
+      const manifestLink = $('pwaManifest');
+      if (manifestLink) {
+        const manifest = {
+          name: 'Plan de Acción',
+          short_name: 'Plan de Acción',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#141a0b',
+          theme_color: '#141a0b',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        manifestLink.href = URL.createObjectURL(blob);
+      }
     })();
 
     load();
