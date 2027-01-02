@@ -110,13 +110,14 @@
       width: 100%;
       height: 100%;
       display: block;
+      background: #ffffff;
     }
 
     .candle-chart-bg {
       position: absolute;
       inset: 0;
-      opacity: 0.72;
-      mix-blend-mode: multiply;
+      opacity: 0.85;
+      mix-blend-mode: normal;
       transform: scale(1.03);
       transform-origin: center center;
     }
@@ -154,7 +155,7 @@
     .title-backdrop {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.32) 60%, rgba(255,255,255,0.04) 100%);
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 56%, rgba(255,255,255,0.08) 100%);
       pointer-events: none;
     }
 
@@ -610,6 +611,7 @@
           </div>
 
           <div id="authToast" class="mt-4 text-center text-xs font-medium text-[#a3e635] min-h-[18px]"></div>
+          <div id="authVersionFooter" class="mt-6 text-center text-[11px] font-semibold tracking-wider text-slate-500">Plan de Acción v1.14</div>
         </div>
       </section>
     </main>
@@ -734,7 +736,7 @@
         </div>
       </div>
 
-      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.11</footer>
+      <footer class="app-version-footer" id="appVersionFooter">Plan de Acción v1.14</footer>
     </main>
 
     <main id="view-historial" class="view">
@@ -941,7 +943,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
   <script>
-    const APP_VERSION = 'v1.12';
+    const APP_VERSION = 'v1.14';
     const APPWRITE_ENDPOINT = 'https://nyc.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6957131e002efda1164a';
     const $ = id => document.getElementById(id);
@@ -1422,6 +1424,8 @@
       $('metasList').innerHTML = state.metas.map((g,i)=>`<div class="meta-item"><b>Meta ${i+1}: ${money(g.monto)}</b></div>`).join('');
       $('storageWarn').classList.toggle('show', !storageAvailable);
       $('appVersionFooter').textContent = `Plan de Acción ${APP_VERSION}`;
+      const authVer = $('authVersionFooter');
+      if (authVer) authVer.textContent = `Plan de Acción ${APP_VERSION}`;
     }
 
     function switchView(v) {
